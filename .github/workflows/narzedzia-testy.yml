@@ -1,0 +1,35 @@
+# Testy narzędzi (serwer MCP, doctor) na Linuksie i Windowsie; macOS ręcznie (minuty macOS liczą się x10).
+# Bez qmd i modeli: testy wyszukiwania wektorowego są pomijane (uruchamiaj je lokalnie, patrz narzedzia/README.md).
+name: narzedzia-testy
+on:
+  pull_request:
+    paths: ["narzedzia/**", ".qmd/**", ".github/workflows/narzedzia-testy.yml"]
+  workflow_dispatch:
+    inputs:
+      macos:
+        description: "Uruchom też na macOS"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  testy:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ (github.event_name == 'workflow_dispatch' && inputs.macos) && fromJSON('["ubuntu-latest","windows-latest","macos-latest"]') || fromJSON('["ubuntu-latest","windows-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Tożsamość git dla testów
+        run: |
+          git config --global user.name ci
+          git config --global user.email ci@example.com
+          git config --global init.defaultBranch main
+      - name: pytest
+        working-directory: narzedzia
+        run: uv run --group dev pytest -q
+      - name: doctor (raport, bez wymogu zielonego wyniku)
+        run: uv run --project narzedzia naniby-kb-doctor || true
