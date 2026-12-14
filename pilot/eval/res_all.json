@@ -1,0 +1,3002 @@
+{
+  "bm25": {
+    "hit1": 0.36666666666666664,
+    "hit3": 0.5,
+    "hit5": 0.5,
+    "hit5_pl": 0.5625,
+    "hit5_en": 0.42857142857142855,
+    "mrr": 0.4325396825396826,
+    "p50_ms": 3,
+    "p95_ms": 7,
+    "max_ms": 10,
+    "stale_in_top5": [],
+    "rows": [
+      {
+        "id": "q01",
+        "lang": "pl",
+        "ms": 7,
+        "rank": null,
+        "top5": [
+          "2026-04-13-test-suite-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q02",
+        "lang": "en",
+        "ms": 4,
+        "rank": null,
+        "top5": [
+          "2026-06-13-staging-vps-deployment-design",
+          "2026-08-31-f4a-10e-consent-mail-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q03",
+        "lang": "pl",
+        "ms": 5,
+        "rank": 1,
+        "top5": [
+          "ADR-0006",
+          "2026-11-23-deploy-gate-stg-design",
+          "2026-11-23-prd-promotion-design",
+          "2026-08-31-f4a-10b-consent-service-design",
+          "2026-08-31-f4a-10c-consent-cms-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q04",
+        "lang": "en",
+        "ms": 10,
+        "rank": null,
+        "top5": [
+          "2026-07-08-admin-workbench-removal-design",
+          "2026-11-19-napraw-podmiane-pytania-o-miejsce-przy-5-design",
+          "2026-10-09-f4a-01-content-safety-design",
+          "ADR-0033-provider-prompt-cache",
+          "ADR-0027-content-safety-pipeline"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q05",
+        "lang": "pl",
+        "ms": 7,
+        "rank": 1,
+        "top5": [
+          "ADR-0009-legacy-decommission",
+          "2026-08-28-f36-07-engagement-transcribe-vocab-design",
+          "2026-08-31-f4a-10a-consent-schema-design",
+          "2026-08-31-f4a-10b-consent-service-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q06",
+        "lang": "en",
+        "ms": 1,
+        "rank": null,
+        "top5": [],
+        "staleTop5": []
+      },
+      {
+        "id": "q07",
+        "lang": "pl",
+        "ms": 3,
+        "rank": null,
+        "top5": [
+          "2026-10-11-open-session-continue-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q08",
+        "lang": "en",
+        "ms": 5,
+        "rank": 2,
+        "top5": [
+          "2026-10-11-open-session-continue-design",
+          "ADR-0026-open-session-continue",
+          "2026-10-11-f3-27-open-session-continue-design",
+          "ADR-0019-session-lifecycle-and-parent-timeline",
+          "2026-10-12-subscription-plans-credits-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q09",
+        "lang": "pl",
+        "ms": 5,
+        "rank": null,
+        "top5": [
+          "2026-11-11-scene-image-turn-job-design",
+          "2026-09-18-app-canvas-background-design",
+          "2026-10-30-watch-session-interrupt-design",
+          "2026-11-04-parent-feedback-survey-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q10",
+        "lang": "en",
+        "ms": 5,
+        "rank": 3,
+        "top5": [
+          "2026-09-14-f1-8-elevenlabs-pcm-streaming-design",
+          "2026-09-13-elevenlabs-pcm-streaming-design",
+          "ADR-0020-tts-wire-format-pcm-contract",
+          "2026-07-07-gemini-pcm-web-audio-design",
+          "2026-11-06-tts-provider-failover-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q11",
+        "lang": "pl",
+        "ms": 3,
+        "rank": 1,
+        "top5": [
+          "2026-10-14-f3-28-subscription-plans-credits-design",
+          "2026-10-12-subscription-plans-credits-design",
+          "2026-10-30-watch-session-interrupt-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q12",
+        "lang": "en",
+        "ms": 5,
+        "rank": 1,
+        "top5": [
+          "ADR-0027-content-safety-pipeline",
+          "2026-10-28-classifier-safety-settings-off-design",
+          "2026-10-16-f4a-01-content-safety-follow-up-post-cod-design",
+          "2026-10-09-f4a-01-content-safety-design",
+          "2026-10-22-moderation-classifier-no-hard-timeout-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q13",
+        "lang": "pl",
+        "ms": 2,
+        "rank": 1,
+        "top5": [
+          "2026-10-15-global-text-model-selection-design",
+          "2026-10-20-text-reasoning-level-design",
+          "2026-10-31-story-json-schema-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q14",
+        "lang": "en",
+        "ms": 1,
+        "rank": null,
+        "top5": [],
+        "staleTop5": []
+      },
+      {
+        "id": "q15",
+        "lang": "pl",
+        "ms": 2,
+        "rank": null,
+        "top5": [
+          "2026-11-11-central-postgres-upgrade-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q16",
+        "lang": "en",
+        "ms": 4,
+        "rank": 7,
+        "top5": [
+          "2026-07-07-gemini-pcm-web-audio-design",
+          "2026-11-16-tap-plus-na-pickerze-postaci-stworz-nowa-design",
+          "2026-11-24-parent-entitlements-plan-guard-design",
+          "2026-11-19-odtwarzania-g-osu-przy-tworzeniu-kolejne-design",
+          "2026-10-22-moderation-classifier-no-hard-timeout-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q17",
+        "lang": "pl",
+        "ms": 1,
+        "rank": null,
+        "top5": [],
+        "staleTop5": []
+      },
+      {
+        "id": "q18",
+        "lang": "en",
+        "ms": 2,
+        "rank": null,
+        "top5": [
+          "2026-04-25-character-creation-api-design",
+          "2026-06-13-staging-vps-deployment-design",
+          "2026-11-23-prd-promotion-design",
+          "2026-08-31-f4a-10e-consent-mail-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q19",
+        "lang": "pl",
+        "ms": 5,
+        "rank": 1,
+        "top5": [
+          "2026-11-30-story-template-archive-design",
+          "2026-12-14-story-challenge-catalog-design",
+          "2026-10-31-llm-prompt-cache-design",
+          "2026-10-16-engagement-flow-fixes-design",
+          "2026-12-11-story-template-text-sandbox-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q20",
+        "lang": "en",
+        "ms": 2,
+        "rank": 1,
+        "top5": [
+          "ADR-0045-code-quality-gates-ratchet",
+          "2026-12-13-story-design-skill-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q21",
+        "lang": "pl",
+        "ms": 2,
+        "rank": 1,
+        "top5": [
+          "2026-12-13-stg-agent-readonly-access-design",
+          "2026-11-11-central-postgres-upgrade-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q22",
+        "lang": "pl",
+        "ms": 3,
+        "rank": 1,
+        "top5": [
+          "2026-08-31-child-consent-architecture-design",
+          "ADR-0014-child-consent-append-only-jurisdiction",
+          "2026-12-12-terms-acceptance-design",
+          "2026-08-31-f4a-10a-consent-schema-design",
+          "2026-08-31-f4a-10b-consent-service-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q23",
+        "lang": "en",
+        "ms": 2,
+        "rank": null,
+        "top5": [
+          "2026-11-23-prd-promotion-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q24",
+        "lang": "pl",
+        "ms": 1,
+        "rank": null,
+        "top5": [
+          "2026-11-06-tts-provider-failover-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q25",
+        "lang": "en",
+        "ms": 7,
+        "rank": 2,
+        "top5": [
+          "2026-08-05-chirp3-stt-provider-design",
+          "2026-11-06-tts-provider-failover-design",
+          "2026-08-28-f36-05-stt-vocabulary-merge-design",
+          "ADR-0028-global-text-model-selection",
+          "2026-08-27-gemini-35-transcribe-stt-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q26",
+        "lang": "pl",
+        "ms": 3,
+        "rank": 2,
+        "top5": [
+          "2026-11-01-child-camera-permission-design",
+          "2026-10-22-ipad-pwa-wake-lock-design",
+          "2026-11-06-tts-provider-failover-design",
+          "2026-10-29-parent-child-settings-design",
+          "2026-10-12-subscription-plans-credits-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q27",
+        "lang": "en",
+        "ms": 1,
+        "rank": null,
+        "top5": [],
+        "staleTop5": []
+      },
+      {
+        "id": "q28",
+        "lang": "pl",
+        "ms": 4,
+        "rank": null,
+        "top5": [
+          "2026-04-25-design-system-design",
+          "2026-09-10-f1.6-02-i18n-english-design",
+          "2026-09-11-child-profile-form-cleanup-design",
+          "2026-07-04-tts-provider-gemini-cloud-design",
+          "2026-09-11-f3-24-child-profile-form-cleanup-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q29",
+        "lang": "en",
+        "ms": 5,
+        "rank": 1,
+        "top5": [
+          "ADR-0033-provider-prompt-cache",
+          "2026-10-30-openai-reasoning-effort-none-minimal-design",
+          "2026-10-29-turn-script-timing-design",
+          "2026-10-31-llm-prompt-cache-design",
+          "2026-08-27-gemini-35-transcribe-stt-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q30",
+        "lang": "pl",
+        "ms": 2,
+        "rank": 1,
+        "top5": [
+          "ADR-0044-parent-terms-acceptance",
+          "2026-12-12-terms-acceptance-design"
+        ],
+        "staleTop5": []
+      }
+    ]
+  },
+  "vector": {
+    "hit1": 0.7666666666666667,
+    "hit3": 0.9,
+    "hit5": 0.9,
+    "hit5_pl": 0.875,
+    "hit5_en": 0.9285714285714286,
+    "mrr": 0.8208333333333333,
+    "p50_ms": 112,
+    "p95_ms": 133,
+    "max_ms": 134,
+    "stale_in_top5": [],
+    "rows": [
+      {
+        "id": "q01",
+        "lang": "pl",
+        "ms": 97,
+        "rank": 1,
+        "top5": [
+          "ADR-0004-test-suite-vitest",
+          "2026-06-13-staging-vps-deployment-design",
+          "2026-09-17-hero-name-consistency-design",
+          "2026-04-13-test-suite-design",
+          "ADR-0009-legacy-decommission"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q02",
+        "lang": "en",
+        "ms": 86,
+        "rank": 3,
+        "top5": [
+          "2026-04-13-test-suite-design",
+          "2026-08-31-f4a-10e-consent-mail-design",
+          "ADR-0004-test-suite-vitest",
+          "2026-10-16-requirements-review-design",
+          "2026-09-17-hero-name-consistency-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q03",
+        "lang": "pl",
+        "ms": 128,
+        "rank": 1,
+        "top5": [
+          "ADR-0006",
+          "2026-06-13-staging-vps-deployment-design",
+          "2026-11-23-prd-promotion-design",
+          "2026-11-23-execute-task-all-kontynuuj-task-4-z-plan-design",
+          "2026-12-04-prd-launch-hardening-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q04",
+        "lang": "en",
+        "ms": 131,
+        "rank": null,
+        "top5": [
+          "2026-05-25-child-story-orchestrator-parity-design",
+          "2026-04-21-hono-story-ai-design",
+          "ADR-0028-global-text-model-selection",
+          "2026-10-29-turn-script-streaming-early-narration-design",
+          "2026-10-31-llm-prompt-cache-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q05",
+        "lang": "pl",
+        "ms": 134,
+        "rank": 1,
+        "top5": [
+          "ADR-0009-legacy-decommission",
+          "ADR-0002-workspace-mdd-documentation",
+          "2026-07-08-admin-workbench-removal-design",
+          "2026-11-04-welcome-email-layout-design",
+          "2026-09-24-parent-watch-session-preview-shell-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q06",
+        "lang": "en",
+        "ms": 116,
+        "rank": 1,
+        "top5": [
+          "ADR-0009-legacy-decommission",
+          "2026-06-13-staging-vps-deployment-design",
+          "ADR-0004-test-suite-vitest",
+          "ADR-0002-workspace-mdd-documentation",
+          "2026-12-12-critical-audit-remediation-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q07",
+        "lang": "pl",
+        "ms": 96,
+        "rank": null,
+        "top5": [
+          "2026-10-30-watch-session-interrupt-design",
+          "2026-09-21-parent-journey-story-timeline-design",
+          "2026-09-20-parent-journey-detail-recap-design",
+          "2026-09-10-parent-session-timeline-design",
+          "ADR-0019-session-lifecycle-and-parent-timeline"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q08",
+        "lang": "en",
+        "ms": 121,
+        "rank": 3,
+        "top5": [
+          "2026-10-11-open-session-continue-design",
+          "2026-05-26-parent-session-cancel-design",
+          "ADR-0026-open-session-continue",
+          "2026-10-30-watch-session-interrupt-design",
+          "ADR-0019-session-lifecycle-and-parent-timeline"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q09",
+        "lang": "pl",
+        "ms": 124,
+        "rank": 8,
+        "top5": [
+          "2026-07-28-minibook-design",
+          "2026-10-09-wdroz-minibook-ai-cover-zgodnie-z-planem-design",
+          "2026-08-11-minibook-narrative-context-design",
+          "2026-09-05-minibook-page-continuity-design",
+          "2026-11-11-scene-image-turn-job-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q10",
+        "lang": "en",
+        "ms": 95,
+        "rank": 3,
+        "top5": [
+          "2026-07-04-tts-provider-gemini-cloud-design",
+          "2026-09-13-elevenlabs-pcm-streaming-design",
+          "ADR-0020-tts-wire-format-pcm-contract",
+          "2026-09-14-f1-8-elevenlabs-pcm-streaming-design",
+          "2026-07-07-gemini-pcm-web-audio-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q11",
+        "lang": "pl",
+        "ms": 126,
+        "rank": 1,
+        "top5": [
+          "2026-10-14-f3-28-subscription-plans-credits-design",
+          "2026-10-12-subscription-plans-credits-design",
+          "2026-09-19-parent-start-screen-design",
+          "ADR-0025-credit-ledger-entitlements",
+          "2026-12-12-terms-acceptance-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q12",
+        "lang": "en",
+        "ms": 85,
+        "rank": 1,
+        "top5": [
+          "ADR-0027-content-safety-pipeline",
+          "2026-10-09-f4a-01-content-safety-design",
+          "2026-12-12-ai-intro-audio-design",
+          "2026-10-16-f4a-01-content-safety-follow-up-post-cod-design",
+          "2026-10-22-moderation-classifier-no-hard-timeout-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q13",
+        "lang": "pl",
+        "ms": 125,
+        "rank": 1,
+        "top5": [
+          "2026-10-15-global-text-model-selection-design",
+          "2026-10-20-text-reasoning-level-design",
+          "ADR-0028-global-text-model-selection",
+          "2026-12-11-story-template-text-sandbox-design",
+          "2026-11-06-narrative-encoding-guard-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q14",
+        "lang": "en",
+        "ms": 100,
+        "rank": 1,
+        "top5": [
+          "ADR-0030-product-durability",
+          "2026-12-14-story-challenge-catalog-design",
+          "2026-12-13-story-design-skill-design",
+          "2026-11-19-character-appearance-intent-design",
+          "2026-09-11-execute-roadmap-epic-discoveries-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q15",
+        "lang": "pl",
+        "ms": 103,
+        "rank": 1,
+        "top5": [
+          "ADR-0031-release-tracking-and-promotion",
+          "2026-11-23-prd-promotion-design",
+          "2026-10-28-release-tracking-design",
+          "2026-09-24-parent-watch-session-preview-shell-design",
+          "2026-06-13-staging-vps-deployment-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q16",
+        "lang": "en",
+        "ms": 81,
+        "rank": 1,
+        "top5": [
+          "ADR-0034-glitchtip-error-tracking",
+          "2026-09-18-glitchtip-error-tracking-design",
+          "2026-09-14-pwa-install-ux-design",
+          "2026-11-01-child-welcome-rebuild-design",
+          "2026-10-22-ipad-pwa-wake-lock-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q17",
+        "lang": "pl",
+        "ms": 98,
+        "rank": 1,
+        "top5": [
+          "ADR-0039-prd-dedicated-host",
+          "ADR-0020-tts-wire-format-pcm-contract",
+          "2026-12-04-prd-launch-hardening-design",
+          "2026-11-23-prd-promotion-design",
+          "2026-06-13-staging-vps-deployment-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q18",
+        "lang": "en",
+        "ms": 90,
+        "rank": 1,
+        "top5": [
+          "2026-11-25-private-media-presigned-design",
+          "ADR-0040-private-media-presigned-in-api",
+          "2026-05-23-engagement-story-pipeline-fixes-design",
+          "2026-05-22-character-evolve-multimodal-design",
+          "2026-05-07-progressive-character-image-generation-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q19",
+        "lang": "pl",
+        "ms": 119,
+        "rank": 1,
+        "top5": [
+          "ADR-0042-story-template-archive-no-hard-delete",
+          "2026-11-30-story-template-archive-design",
+          "2026-07-08-admin-workbench-removal-design",
+          "ADR-0008-admin-cms-only",
+          "2026-09-20-parent-stories-list-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q20",
+        "lang": "en",
+        "ms": 119,
+        "rank": 1,
+        "top5": [
+          "ADR-0045-code-quality-gates-ratchet",
+          "2026-12-12-critical-audit-remediation-design",
+          "2026-08-26-execute-roadmap-quality-tokens-design",
+          "2026-10-16-requirements-review-design",
+          "2026-11-23-deploy-gate-stg-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q21",
+        "lang": "pl",
+        "ms": 123,
+        "rank": 1,
+        "top5": [
+          "2026-12-13-stg-agent-readonly-access-design",
+          "ADR-0047-stg-agent-readonly-access",
+          "2026-10-28-release-tracking-design",
+          "ADR-0031-release-tracking-and-promotion",
+          "2026-11-23-deploy-gate-stg-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q22",
+        "lang": "pl",
+        "ms": 123,
+        "rank": 2,
+        "top5": [
+          "2026-10-29-parent-child-settings-design",
+          "2026-08-31-child-consent-architecture-design",
+          "2026-12-12-terms-acceptance-design",
+          "ADR-0014-child-consent-append-only-jurisdiction",
+          "ADR-0044-parent-terms-acceptance"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q23",
+        "lang": "en",
+        "ms": 88,
+        "rank": 1,
+        "top5": [
+          "ADR-0035-full-child-purge-erasure",
+          "2026-11-17-f4a-12-purge-full-design",
+          "ADR-0022-admin-qa-child-wipe-skips-restoration",
+          "2026-08-31-child-consent-architecture-design",
+          "2026-10-29-parent-child-settings-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q24",
+        "lang": "pl",
+        "ms": 130,
+        "rank": 1,
+        "top5": [
+          "2026-09-13-elevenlabs-pcm-streaming-design",
+          "2026-09-14-f1-8-elevenlabs-pcm-streaming-design",
+          "2026-11-06-tts-provider-failover-design",
+          "2026-11-19-odtwarzania-g-osu-przy-tworzeniu-kolejne-design",
+          "2026-07-07-gemini-pcm-web-audio-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q25",
+        "lang": "en",
+        "ms": 88,
+        "rank": 1,
+        "top5": [
+          "2026-11-06-tts-provider-failover-design",
+          "2026-07-04-tts-provider-gemini-cloud-design",
+          "ADR-0020-tts-wire-format-pcm-contract",
+          "2026-08-28-f36-02-stt-provider-whitelist-design",
+          "2026-09-18-glitchtip-error-tracking-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q26",
+        "lang": "pl",
+        "ms": 85,
+        "rank": 1,
+        "top5": [
+          "2026-10-22-ipad-pwa-wake-lock-design",
+          "2026-11-01-child-welcome-rebuild-design",
+          "2026-12-12-ai-intro-audio-design",
+          "2026-09-24-parent-watch-session-preview-shell-design",
+          "2026-05-26-story-session-hero-parity-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q27",
+        "lang": "en",
+        "ms": 96,
+        "rank": 1,
+        "top5": [
+          "ADR-0021-automated-parent-emails-safety",
+          "2026-09-15-parent-onboarding-emails-design",
+          "2026-12-11-onboarding-email-cta-click-tracking-design",
+          "2026-11-04-welcome-email-layout-design",
+          "2026-08-31-f4a-10e-consent-mail-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q28",
+        "lang": "pl",
+        "ms": 118,
+        "rank": 1,
+        "top5": [
+          "ADR-0023-ui-composition-first",
+          "2026-04-25-design-system-design",
+          "2026-10-30-child-welcome-logo-nunito-design",
+          "2026-09-14-pwa-install-ux-design",
+          "2026-12-12-terms-acceptance-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q29",
+        "lang": "en",
+        "ms": 112,
+        "rank": 1,
+        "top5": [
+          "2026-10-31-llm-prompt-cache-design",
+          "ADR-0033-provider-prompt-cache",
+          "2026-10-27-prompt-token-fill-design",
+          "2026-10-29-turn-script-timing-design",
+          "2026-10-20-text-reasoning-level-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q30",
+        "lang": "pl",
+        "ms": 133,
+        "rank": 1,
+        "top5": [
+          "ADR-0044-parent-terms-acceptance",
+          "2026-12-12-terms-acceptance-design",
+          "2026-10-29-parent-child-settings-design",
+          "2026-08-31-child-consent-architecture-design",
+          "2026-08-31-f4a-10d-consent-gates-design"
+        ],
+        "staleTop5": []
+      }
+    ]
+  },
+  "hybrid": {
+    "hit1": 0.5666666666666667,
+    "hit3": 0.8666666666666667,
+    "hit5": 0.9,
+    "hit5_pl": 0.875,
+    "hit5_en": 0.9285714285714286,
+    "mrr": 0.7231481481481481,
+    "p50_ms": 133,
+    "p95_ms": 187,
+    "max_ms": 196,
+    "stale_in_top5": [],
+    "rows": [
+      {
+        "id": "q01",
+        "lang": "pl",
+        "ms": 117,
+        "rank": 2,
+        "top5": [
+          "2026-04-13-test-suite-design",
+          "ADR-0004-test-suite-vitest",
+          "2026-06-13-staging-vps-deployment-design",
+          "2026-09-17-hero-name-consistency-design",
+          "ADR-0009-legacy-decommission"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q02",
+        "lang": "en",
+        "ms": 109,
+        "rank": 4,
+        "top5": [
+          "2026-06-13-staging-vps-deployment-design",
+          "2026-08-31-f4a-10e-consent-mail-design",
+          "2026-04-13-test-suite-design",
+          "ADR-0004-test-suite-vitest",
+          "2026-10-16-requirements-review-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q03",
+        "lang": "pl",
+        "ms": 183,
+        "rank": 1,
+        "top5": [
+          "ADR-0006",
+          "2026-11-23-prd-promotion-design",
+          "2026-11-23-deploy-gate-stg-design",
+          "2026-08-31-f4a-10b-consent-service-design",
+          "2026-06-13-staging-vps-deployment-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q04",
+        "lang": "en",
+        "ms": 121,
+        "rank": 9,
+        "top5": [
+          "2026-07-08-admin-workbench-removal-design",
+          "2026-10-09-f4a-01-content-safety-design",
+          "2026-11-19-napraw-podmiane-pytania-o-miejsce-przy-5-design",
+          "2026-05-25-child-story-orchestrator-parity-design",
+          "2026-10-31-llm-prompt-cache-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q05",
+        "lang": "pl",
+        "ms": 145,
+        "rank": 1,
+        "top5": [
+          "ADR-0009-legacy-decommission",
+          "2026-08-28-f36-07-engagement-transcribe-vocab-design",
+          "2026-08-31-f4a-10a-consent-schema-design",
+          "ADR-0002-workspace-mdd-documentation",
+          "2026-07-08-admin-workbench-removal-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q06",
+        "lang": "en",
+        "ms": 158,
+        "rank": 1,
+        "top5": [
+          "ADR-0009-legacy-decommission",
+          "2026-06-13-staging-vps-deployment-design",
+          "ADR-0004-test-suite-vitest",
+          "ADR-0002-workspace-mdd-documentation",
+          "2026-12-12-critical-audit-remediation-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q07",
+        "lang": "pl",
+        "ms": 115,
+        "rank": null,
+        "top5": [
+          "2026-10-11-open-session-continue-design",
+          "2026-10-30-watch-session-interrupt-design",
+          "2026-09-21-parent-journey-story-timeline-design",
+          "2026-09-20-parent-journey-detail-recap-design",
+          "2026-09-10-parent-session-timeline-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q08",
+        "lang": "en",
+        "ms": 143,
+        "rank": 2,
+        "top5": [
+          "2026-10-11-open-session-continue-design",
+          "ADR-0026-open-session-continue",
+          "2026-10-11-f3-27-open-session-continue-design",
+          "ADR-0019-session-lifecycle-and-parent-timeline",
+          "2026-11-06-tts-provider-failover-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q09",
+        "lang": "pl",
+        "ms": 172,
+        "rank": null,
+        "top5": [
+          "2026-11-11-scene-image-turn-job-design",
+          "2026-07-28-minibook-design",
+          "2026-09-18-app-canvas-background-design",
+          "2026-10-30-watch-session-interrupt-design",
+          "2026-10-09-wdroz-minibook-ai-cover-zgodnie-z-planem-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q10",
+        "lang": "en",
+        "ms": 126,
+        "rank": 3,
+        "top5": [
+          "2026-09-14-f1-8-elevenlabs-pcm-streaming-design",
+          "2026-09-13-elevenlabs-pcm-streaming-design",
+          "ADR-0020-tts-wire-format-pcm-contract",
+          "2026-07-04-tts-provider-gemini-cloud-design",
+          "2026-07-07-gemini-pcm-web-audio-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q11",
+        "lang": "pl",
+        "ms": 152,
+        "rank": 1,
+        "top5": [
+          "2026-10-14-f3-28-subscription-plans-credits-design",
+          "2026-10-12-subscription-plans-credits-design",
+          "2026-10-30-watch-session-interrupt-design",
+          "2026-09-19-parent-start-screen-design",
+          "ADR-0025-credit-ledger-entitlements"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q12",
+        "lang": "en",
+        "ms": 136,
+        "rank": 1,
+        "top5": [
+          "ADR-0027-content-safety-pipeline",
+          "2026-10-28-classifier-safety-settings-off-design",
+          "2026-10-09-f4a-01-content-safety-design",
+          "2026-10-16-f4a-01-content-safety-follow-up-post-cod-design",
+          "2026-10-22-moderation-classifier-no-hard-timeout-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q13",
+        "lang": "pl",
+        "ms": 141,
+        "rank": 1,
+        "top5": [
+          "2026-10-15-global-text-model-selection-design",
+          "2026-10-20-text-reasoning-level-design",
+          "2026-10-31-story-json-schema-design",
+          "ADR-0028-global-text-model-selection",
+          "2026-12-11-story-template-text-sandbox-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q14",
+        "lang": "en",
+        "ms": 133,
+        "rank": 1,
+        "top5": [
+          "ADR-0030-product-durability",
+          "2026-12-14-story-challenge-catalog-design",
+          "2026-12-13-story-design-skill-design",
+          "2026-11-19-character-appearance-intent-design",
+          "2026-09-11-execute-roadmap-epic-discoveries-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q15",
+        "lang": "pl",
+        "ms": 103,
+        "rank": 2,
+        "top5": [
+          "2026-11-11-central-postgres-upgrade-design",
+          "ADR-0031-release-tracking-and-promotion",
+          "2026-11-23-prd-promotion-design",
+          "2026-10-28-release-tracking-design",
+          "2026-09-24-parent-watch-session-preview-shell-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q16",
+        "lang": "en",
+        "ms": 122,
+        "rank": 2,
+        "top5": [
+          "2026-07-07-gemini-pcm-web-audio-design",
+          "ADR-0034-glitchtip-error-tracking",
+          "2026-09-18-glitchtip-error-tracking-design",
+          "2026-11-16-tap-plus-na-pickerze-postaci-stworz-nowa-design",
+          "2026-11-24-parent-entitlements-plan-guard-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q17",
+        "lang": "pl",
+        "ms": 97,
+        "rank": 1,
+        "top5": [
+          "ADR-0039-prd-dedicated-host",
+          "ADR-0020-tts-wire-format-pcm-contract",
+          "2026-12-04-prd-launch-hardening-design",
+          "2026-11-23-prd-promotion-design",
+          "2026-06-13-staging-vps-deployment-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q18",
+        "lang": "en",
+        "ms": 121,
+        "rank": 2,
+        "top5": [
+          "2026-04-25-character-creation-api-design",
+          "2026-11-25-private-media-presigned-design",
+          "2026-06-13-staging-vps-deployment-design",
+          "2026-11-23-prd-promotion-design",
+          "ADR-0040-private-media-presigned-in-api"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q19",
+        "lang": "pl",
+        "ms": 187,
+        "rank": 1,
+        "top5": [
+          "2026-11-30-story-template-archive-design",
+          "ADR-0042-story-template-archive-no-hard-delete",
+          "2026-12-14-story-challenge-catalog-design",
+          "2026-10-31-llm-prompt-cache-design",
+          "2026-12-11-story-template-text-sandbox-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q20",
+        "lang": "en",
+        "ms": 130,
+        "rank": 1,
+        "top5": [
+          "ADR-0045-code-quality-gates-ratchet",
+          "2026-12-13-story-design-skill-design",
+          "2026-12-12-critical-audit-remediation-design",
+          "2026-08-26-execute-roadmap-quality-tokens-design",
+          "2026-10-16-requirements-review-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q21",
+        "lang": "pl",
+        "ms": 196,
+        "rank": 1,
+        "top5": [
+          "2026-12-13-stg-agent-readonly-access-design",
+          "2026-11-11-central-postgres-upgrade-design",
+          "ADR-0047-stg-agent-readonly-access",
+          "2026-10-28-release-tracking-design",
+          "ADR-0031-release-tracking-and-promotion"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q22",
+        "lang": "pl",
+        "ms": 150,
+        "rank": 1,
+        "top5": [
+          "2026-08-31-child-consent-architecture-design",
+          "ADR-0014-child-consent-append-only-jurisdiction",
+          "2026-12-12-terms-acceptance-design",
+          "2026-10-29-parent-child-settings-design",
+          "2026-08-31-f4a-10d-consent-gates-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q23",
+        "lang": "en",
+        "ms": 124,
+        "rank": 2,
+        "top5": [
+          "2026-11-23-prd-promotion-design",
+          "ADR-0035-full-child-purge-erasure",
+          "2026-11-17-f4a-12-purge-full-design",
+          "ADR-0022-admin-qa-child-wipe-skips-restoration",
+          "2026-08-31-child-consent-architecture-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q24",
+        "lang": "pl",
+        "ms": 143,
+        "rank": 2,
+        "top5": [
+          "2026-11-06-tts-provider-failover-design",
+          "2026-09-13-elevenlabs-pcm-streaming-design",
+          "2026-09-14-f1-8-elevenlabs-pcm-streaming-design",
+          "2026-11-19-odtwarzania-g-osu-przy-tworzeniu-kolejne-design",
+          "2026-07-07-gemini-pcm-web-audio-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q25",
+        "lang": "en",
+        "ms": 138,
+        "rank": 1,
+        "top5": [
+          "2026-11-06-tts-provider-failover-design",
+          "2026-08-05-chirp3-stt-provider-design",
+          "2026-07-04-tts-provider-gemini-cloud-design",
+          "2026-08-28-f36-05-stt-vocabulary-merge-design",
+          "2026-08-28-f36-02-stt-provider-whitelist-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q26",
+        "lang": "pl",
+        "ms": 97,
+        "rank": 1,
+        "top5": [
+          "2026-10-22-ipad-pwa-wake-lock-design",
+          "2026-11-01-child-camera-permission-design",
+          "2026-11-06-tts-provider-failover-design",
+          "2026-11-01-child-welcome-rebuild-design",
+          "2026-12-12-ai-intro-audio-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q27",
+        "lang": "en",
+        "ms": 123,
+        "rank": 1,
+        "top5": [
+          "ADR-0021-automated-parent-emails-safety",
+          "2026-09-15-parent-onboarding-emails-design",
+          "2026-12-11-onboarding-email-cta-click-tracking-design",
+          "2026-11-04-welcome-email-layout-design",
+          "2026-08-31-f4a-10e-consent-mail-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q28",
+        "lang": "pl",
+        "ms": 149,
+        "rank": 2,
+        "top5": [
+          "2026-04-25-design-system-design",
+          "ADR-0023-ui-composition-first",
+          "2026-09-10-f1.6-02-i18n-english-design",
+          "2026-09-11-child-profile-form-cleanup-design",
+          "2026-09-14-pwa-install-ux-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q29",
+        "lang": "en",
+        "ms": 121,
+        "rank": 1,
+        "top5": [
+          "ADR-0033-provider-prompt-cache",
+          "2026-10-31-llm-prompt-cache-design",
+          "2026-10-29-turn-script-timing-design",
+          "2026-10-30-openai-reasoning-effort-none-minimal-design",
+          "2026-10-20-text-reasoning-level-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q30",
+        "lang": "pl",
+        "ms": 146,
+        "rank": 1,
+        "top5": [
+          "ADR-0044-parent-terms-acceptance",
+          "2026-12-12-terms-acceptance-design",
+          "2026-10-29-parent-child-settings-design",
+          "2026-08-31-child-consent-architecture-design",
+          "2026-08-31-f4a-10d-consent-gates-design"
+        ],
+        "staleTop5": []
+      }
+    ]
+  },
+  "vector_lexfirst": {
+    "hit1": 0.5666666666666667,
+    "hit3": 0.8666666666666667,
+    "hit5": 0.9,
+    "hit5_pl": 0.875,
+    "hit5_en": 0.9285714285714286,
+    "mrr": 0.7231481481481481,
+    "p50_ms": 142,
+    "p95_ms": 173,
+    "max_ms": 184,
+    "stale_in_top5": [],
+    "rows": [
+      {
+        "id": "q01",
+        "lang": "pl",
+        "ms": 99,
+        "rank": 2,
+        "top5": [
+          "2026-04-13-test-suite-design",
+          "ADR-0004-test-suite-vitest",
+          "2026-06-13-staging-vps-deployment-design",
+          "2026-09-17-hero-name-consistency-design",
+          "ADR-0009-legacy-decommission"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q02",
+        "lang": "en",
+        "ms": 118,
+        "rank": 4,
+        "top5": [
+          "2026-06-13-staging-vps-deployment-design",
+          "2026-08-31-f4a-10e-consent-mail-design",
+          "2026-04-13-test-suite-design",
+          "ADR-0004-test-suite-vitest",
+          "2026-10-16-requirements-review-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q03",
+        "lang": "pl",
+        "ms": 166,
+        "rank": 1,
+        "top5": [
+          "ADR-0006",
+          "2026-11-23-prd-promotion-design",
+          "2026-11-23-deploy-gate-stg-design",
+          "2026-08-31-f4a-10b-consent-service-design",
+          "2026-06-13-staging-vps-deployment-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q04",
+        "lang": "en",
+        "ms": 143,
+        "rank": 9,
+        "top5": [
+          "2026-07-08-admin-workbench-removal-design",
+          "2026-10-09-f4a-01-content-safety-design",
+          "2026-11-19-napraw-podmiane-pytania-o-miejsce-przy-5-design",
+          "2026-05-25-child-story-orchestrator-parity-design",
+          "2026-10-31-llm-prompt-cache-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q05",
+        "lang": "pl",
+        "ms": 153,
+        "rank": 1,
+        "top5": [
+          "ADR-0009-legacy-decommission",
+          "2026-08-28-f36-07-engagement-transcribe-vocab-design",
+          "2026-08-31-f4a-10a-consent-schema-design",
+          "ADR-0002-workspace-mdd-documentation",
+          "2026-07-08-admin-workbench-removal-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q06",
+        "lang": "en",
+        "ms": 139,
+        "rank": 1,
+        "top5": [
+          "ADR-0009-legacy-decommission",
+          "2026-06-13-staging-vps-deployment-design",
+          "ADR-0004-test-suite-vitest",
+          "ADR-0002-workspace-mdd-documentation",
+          "2026-12-12-critical-audit-remediation-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q07",
+        "lang": "pl",
+        "ms": 111,
+        "rank": null,
+        "top5": [
+          "2026-10-11-open-session-continue-design",
+          "2026-10-30-watch-session-interrupt-design",
+          "2026-09-21-parent-journey-story-timeline-design",
+          "2026-09-20-parent-journey-detail-recap-design",
+          "2026-09-10-parent-session-timeline-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q08",
+        "lang": "en",
+        "ms": 173,
+        "rank": 2,
+        "top5": [
+          "2026-10-11-open-session-continue-design",
+          "ADR-0026-open-session-continue",
+          "2026-10-11-f3-27-open-session-continue-design",
+          "ADR-0019-session-lifecycle-and-parent-timeline",
+          "2026-11-06-tts-provider-failover-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q09",
+        "lang": "pl",
+        "ms": 153,
+        "rank": null,
+        "top5": [
+          "2026-11-11-scene-image-turn-job-design",
+          "2026-07-28-minibook-design",
+          "2026-09-18-app-canvas-background-design",
+          "2026-10-30-watch-session-interrupt-design",
+          "2026-10-09-wdroz-minibook-ai-cover-zgodnie-z-planem-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q10",
+        "lang": "en",
+        "ms": 160,
+        "rank": 3,
+        "top5": [
+          "2026-09-14-f1-8-elevenlabs-pcm-streaming-design",
+          "2026-09-13-elevenlabs-pcm-streaming-design",
+          "ADR-0020-tts-wire-format-pcm-contract",
+          "2026-07-04-tts-provider-gemini-cloud-design",
+          "2026-07-07-gemini-pcm-web-audio-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q11",
+        "lang": "pl",
+        "ms": 142,
+        "rank": 1,
+        "top5": [
+          "2026-10-14-f3-28-subscription-plans-credits-design",
+          "2026-10-12-subscription-plans-credits-design",
+          "2026-10-30-watch-session-interrupt-design",
+          "2026-09-19-parent-start-screen-design",
+          "ADR-0025-credit-ledger-entitlements"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q12",
+        "lang": "en",
+        "ms": 148,
+        "rank": 1,
+        "top5": [
+          "ADR-0027-content-safety-pipeline",
+          "2026-10-28-classifier-safety-settings-off-design",
+          "2026-10-09-f4a-01-content-safety-design",
+          "2026-10-16-f4a-01-content-safety-follow-up-post-cod-design",
+          "2026-10-22-moderation-classifier-no-hard-timeout-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q13",
+        "lang": "pl",
+        "ms": 162,
+        "rank": 1,
+        "top5": [
+          "2026-10-15-global-text-model-selection-design",
+          "2026-10-20-text-reasoning-level-design",
+          "2026-10-31-story-json-schema-design",
+          "ADR-0028-global-text-model-selection",
+          "2026-12-11-story-template-text-sandbox-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q14",
+        "lang": "en",
+        "ms": 109,
+        "rank": 1,
+        "top5": [
+          "ADR-0030-product-durability",
+          "2026-12-14-story-challenge-catalog-design",
+          "2026-12-13-story-design-skill-design",
+          "2026-11-19-character-appearance-intent-design",
+          "2026-09-11-execute-roadmap-epic-discoveries-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q15",
+        "lang": "pl",
+        "ms": 142,
+        "rank": 2,
+        "top5": [
+          "2026-11-11-central-postgres-upgrade-design",
+          "ADR-0031-release-tracking-and-promotion",
+          "2026-11-23-prd-promotion-design",
+          "2026-10-28-release-tracking-design",
+          "2026-09-24-parent-watch-session-preview-shell-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q16",
+        "lang": "en",
+        "ms": 101,
+        "rank": 2,
+        "top5": [
+          "2026-07-07-gemini-pcm-web-audio-design",
+          "ADR-0034-glitchtip-error-tracking",
+          "2026-09-18-glitchtip-error-tracking-design",
+          "2026-11-16-tap-plus-na-pickerze-postaci-stworz-nowa-design",
+          "2026-11-24-parent-entitlements-plan-guard-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q17",
+        "lang": "pl",
+        "ms": 136,
+        "rank": 1,
+        "top5": [
+          "ADR-0039-prd-dedicated-host",
+          "ADR-0020-tts-wire-format-pcm-contract",
+          "2026-12-04-prd-launch-hardening-design",
+          "2026-11-23-prd-promotion-design",
+          "2026-06-13-staging-vps-deployment-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q18",
+        "lang": "en",
+        "ms": 122,
+        "rank": 2,
+        "top5": [
+          "2026-04-25-character-creation-api-design",
+          "2026-11-25-private-media-presigned-design",
+          "2026-06-13-staging-vps-deployment-design",
+          "2026-11-23-prd-promotion-design",
+          "ADR-0040-private-media-presigned-in-api"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q19",
+        "lang": "pl",
+        "ms": 184,
+        "rank": 1,
+        "top5": [
+          "2026-11-30-story-template-archive-design",
+          "ADR-0042-story-template-archive-no-hard-delete",
+          "2026-12-14-story-challenge-catalog-design",
+          "2026-10-31-llm-prompt-cache-design",
+          "2026-12-11-story-template-text-sandbox-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q20",
+        "lang": "en",
+        "ms": 131,
+        "rank": 1,
+        "top5": [
+          "ADR-0045-code-quality-gates-ratchet",
+          "2026-12-13-story-design-skill-design",
+          "2026-12-12-critical-audit-remediation-design",
+          "2026-08-26-execute-roadmap-quality-tokens-design",
+          "2026-10-16-requirements-review-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q21",
+        "lang": "pl",
+        "ms": 165,
+        "rank": 1,
+        "top5": [
+          "2026-12-13-stg-agent-readonly-access-design",
+          "2026-11-11-central-postgres-upgrade-design",
+          "ADR-0047-stg-agent-readonly-access",
+          "2026-10-28-release-tracking-design",
+          "ADR-0031-release-tracking-and-promotion"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q22",
+        "lang": "pl",
+        "ms": 145,
+        "rank": 1,
+        "top5": [
+          "2026-08-31-child-consent-architecture-design",
+          "ADR-0014-child-consent-append-only-jurisdiction",
+          "2026-12-12-terms-acceptance-design",
+          "2026-10-29-parent-child-settings-design",
+          "2026-08-31-f4a-10d-consent-gates-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q23",
+        "lang": "en",
+        "ms": 163,
+        "rank": 2,
+        "top5": [
+          "2026-11-23-prd-promotion-design",
+          "ADR-0035-full-child-purge-erasure",
+          "2026-11-17-f4a-12-purge-full-design",
+          "ADR-0022-admin-qa-child-wipe-skips-restoration",
+          "2026-08-31-child-consent-architecture-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q24",
+        "lang": "pl",
+        "ms": 137,
+        "rank": 2,
+        "top5": [
+          "2026-11-06-tts-provider-failover-design",
+          "2026-09-13-elevenlabs-pcm-streaming-design",
+          "2026-09-14-f1-8-elevenlabs-pcm-streaming-design",
+          "2026-11-19-odtwarzania-g-osu-przy-tworzeniu-kolejne-design",
+          "2026-07-07-gemini-pcm-web-audio-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q25",
+        "lang": "en",
+        "ms": 130,
+        "rank": 1,
+        "top5": [
+          "2026-11-06-tts-provider-failover-design",
+          "2026-08-05-chirp3-stt-provider-design",
+          "2026-07-04-tts-provider-gemini-cloud-design",
+          "2026-08-28-f36-05-stt-vocabulary-merge-design",
+          "2026-08-28-f36-02-stt-provider-whitelist-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q26",
+        "lang": "pl",
+        "ms": 104,
+        "rank": 1,
+        "top5": [
+          "2026-10-22-ipad-pwa-wake-lock-design",
+          "2026-11-01-child-camera-permission-design",
+          "2026-11-06-tts-provider-failover-design",
+          "2026-11-01-child-welcome-rebuild-design",
+          "2026-12-12-ai-intro-audio-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q27",
+        "lang": "en",
+        "ms": 103,
+        "rank": 1,
+        "top5": [
+          "ADR-0021-automated-parent-emails-safety",
+          "2026-09-15-parent-onboarding-emails-design",
+          "2026-12-11-onboarding-email-cta-click-tracking-design",
+          "2026-11-04-welcome-email-layout-design",
+          "2026-08-31-f4a-10e-consent-mail-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q28",
+        "lang": "pl",
+        "ms": 167,
+        "rank": 2,
+        "top5": [
+          "2026-04-25-design-system-design",
+          "ADR-0023-ui-composition-first",
+          "2026-09-10-f1.6-02-i18n-english-design",
+          "2026-09-11-child-profile-form-cleanup-design",
+          "2026-09-14-pwa-install-ux-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q29",
+        "lang": "en",
+        "ms": 116,
+        "rank": 1,
+        "top5": [
+          "ADR-0033-provider-prompt-cache",
+          "2026-10-31-llm-prompt-cache-design",
+          "2026-10-29-turn-script-timing-design",
+          "2026-10-30-openai-reasoning-effort-none-minimal-design",
+          "2026-10-20-text-reasoning-level-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q30",
+        "lang": "pl",
+        "ms": 151,
+        "rank": 1,
+        "top5": [
+          "ADR-0044-parent-terms-acceptance",
+          "2026-12-12-terms-acceptance-design",
+          "2026-10-29-parent-child-settings-design",
+          "2026-08-31-child-consent-architecture-design",
+          "2026-08-31-f4a-10d-consent-gates-design"
+        ],
+        "staleTop5": []
+      }
+    ]
+  },
+  "hybrid_rerank20": {
+    "hit1": 0.5666666666666667,
+    "hit3": 0.8666666666666667,
+    "hit5": 0.9333333333333333,
+    "hit5_pl": 0.9375,
+    "hit5_en": 0.9285714285714286,
+    "mrr": 0.73,
+    "p50_ms": 136,
+    "p95_ms": 173,
+    "max_ms": 186,
+    "stale_in_top5": [],
+    "rows": [
+      {
+        "id": "q01",
+        "lang": "pl",
+        "ms": 105,
+        "rank": 2,
+        "top5": [
+          "2026-04-13-test-suite-design",
+          "ADR-0004-test-suite-vitest",
+          "2026-06-13-staging-vps-deployment-design",
+          "2026-11-23-deploy-gate-stg-design",
+          "ADR-0009-legacy-decommission"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q02",
+        "lang": "en",
+        "ms": 150,
+        "rank": 5,
+        "top5": [
+          "2026-06-13-staging-vps-deployment-design",
+          "2026-04-13-test-suite-design",
+          "2026-10-29-turn-script-streaming-early-narration-design",
+          "2026-08-31-f4a-10e-consent-mail-design",
+          "ADR-0004-test-suite-vitest"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q03",
+        "lang": "pl",
+        "ms": 153,
+        "rank": 1,
+        "top5": [
+          "ADR-0006",
+          "2026-11-23-prd-promotion-design",
+          "2026-08-31-f4a-10b-consent-service-design",
+          "2026-06-13-staging-vps-deployment-design",
+          "2026-08-31-f4a-10c-consent-cms-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q04",
+        "lang": "en",
+        "ms": 142,
+        "rank": null,
+        "top5": [
+          "2026-07-08-admin-workbench-removal-design",
+          "2026-07-08-ai-cost-analytics-design",
+          "2026-10-09-f4a-01-content-safety-design",
+          "2026-07-28-minibook-design",
+          "2026-08-05-remove-cms-session-params-and-seeds-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q05",
+        "lang": "pl",
+        "ms": 136,
+        "rank": 1,
+        "top5": [
+          "ADR-0009-legacy-decommission",
+          "2026-08-31-f4a-10e-consent-mail-design",
+          "ADR-0002-workspace-mdd-documentation",
+          "2026-08-31-f4a-10b-consent-service-design",
+          "2026-07-08-admin-workbench-removal-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q06",
+        "lang": "en",
+        "ms": 173,
+        "rank": 1,
+        "top5": [
+          "ADR-0009-legacy-decommission",
+          "2026-06-13-staging-vps-deployment-design",
+          "ADR-0004-test-suite-vitest",
+          "ADR-0002-workspace-mdd-documentation",
+          "2026-12-12-critical-audit-remediation-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q07",
+        "lang": "pl",
+        "ms": 122,
+        "rank": null,
+        "top5": [
+          "2026-10-11-open-session-continue-design",
+          "2026-10-30-watch-session-interrupt-design",
+          "2026-05-26-parent-session-cancel-design",
+          "ADR-0022-admin-qa-child-wipe-skips-restoration",
+          "2026-12-14-story-challenge-catalog-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q08",
+        "lang": "en",
+        "ms": 169,
+        "rank": 2,
+        "top5": [
+          "2026-10-11-open-session-continue-design",
+          "ADR-0026-open-session-continue",
+          "ADR-0019-session-lifecycle-and-parent-timeline",
+          "2026-11-06-tts-provider-failover-design",
+          "2026-10-11-f3-27-open-session-continue-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q09",
+        "lang": "pl",
+        "ms": 138,
+        "rank": 2,
+        "top5": [
+          "2026-11-11-scene-image-turn-job-design",
+          "ADR-0011-async-jobs-bullmq",
+          "2026-07-28-minibook-design",
+          "2026-10-09-wdroz-minibook-ai-cover-zgodnie-z-planem-design",
+          "2026-08-11-minibook-narrative-context-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q10",
+        "lang": "en",
+        "ms": 130,
+        "rank": 5,
+        "top5": [
+          "2026-09-14-f1-8-elevenlabs-pcm-streaming-design",
+          "2026-09-13-elevenlabs-pcm-streaming-design",
+          "2026-07-04-tts-provider-gemini-cloud-design",
+          "2026-07-07-gemini-pcm-web-audio-design",
+          "ADR-0020-tts-wire-format-pcm-contract"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q11",
+        "lang": "pl",
+        "ms": 135,
+        "rank": 1,
+        "top5": [
+          "2026-10-14-f3-28-subscription-plans-credits-design",
+          "2026-10-12-subscription-plans-credits-design",
+          "2026-09-21-parent-journey-story-timeline-design",
+          "ADR-0025-credit-ledger-entitlements",
+          "2026-10-14-pending-session-rejoin-qr-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q12",
+        "lang": "en",
+        "ms": 133,
+        "rank": 1,
+        "top5": [
+          "ADR-0027-content-safety-pipeline",
+          "2026-10-28-classifier-safety-settings-off-design",
+          "2026-10-16-f4a-01-content-safety-follow-up-post-cod-design",
+          "2026-10-22-moderation-classifier-no-hard-timeout-design",
+          "2026-10-09-f4a-01-content-safety-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q13",
+        "lang": "pl",
+        "ms": 151,
+        "rank": 1,
+        "top5": [
+          "2026-10-15-global-text-model-selection-design",
+          "2026-10-20-text-reasoning-level-design",
+          "ADR-0028-global-text-model-selection",
+          "2026-12-11-story-template-text-sandbox-design",
+          "2026-10-31-llm-prompt-cache-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q14",
+        "lang": "en",
+        "ms": 171,
+        "rank": 1,
+        "top5": [
+          "ADR-0030-product-durability",
+          "2026-12-14-story-challenge-catalog-design",
+          "2026-12-13-nano-banana-3-image-model-design",
+          "2026-12-13-story-design-skill-design",
+          "2026-11-19-character-appearance-intent-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q15",
+        "lang": "pl",
+        "ms": 115,
+        "rank": 2,
+        "top5": [
+          "2026-11-11-central-postgres-upgrade-design",
+          "ADR-0031-release-tracking-and-promotion",
+          "ADR-0037-env-independent-container-images",
+          "2026-10-28-release-tracking-design",
+          "2026-11-23-deploy-gate-stg-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q16",
+        "lang": "en",
+        "ms": 132,
+        "rank": 2,
+        "top5": [
+          "2026-07-07-gemini-pcm-web-audio-design",
+          "ADR-0034-glitchtip-error-tracking",
+          "2026-11-02-child-qr-scanner-redesign-design",
+          "2026-11-04-parent-feedback-survey-design",
+          "2026-09-18-glitchtip-error-tracking-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q17",
+        "lang": "pl",
+        "ms": 104,
+        "rank": 1,
+        "top5": [
+          "ADR-0039-prd-dedicated-host",
+          "ADR-0020-tts-wire-format-pcm-contract",
+          "2026-12-04-prd-launch-hardening-design",
+          "2026-11-23-prd-promotion-design",
+          "2026-06-13-staging-vps-deployment-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q18",
+        "lang": "en",
+        "ms": 136,
+        "rank": 2,
+        "top5": [
+          "2026-04-25-character-creation-api-design",
+          "2026-11-25-private-media-presigned-design",
+          "ADR-0040-private-media-presigned-in-api",
+          "2026-05-23-engagement-story-pipeline-fixes-design",
+          "2026-05-07-progressive-character-image-generation-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q19",
+        "lang": "pl",
+        "ms": 153,
+        "rank": 1,
+        "top5": [
+          "2026-11-30-story-template-archive-design",
+          "ADR-0042-story-template-archive-no-hard-delete",
+          "ADR-0008-admin-cms-only",
+          "2026-12-14-story-challenge-catalog-design",
+          "2026-07-08-admin-workbench-removal-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q20",
+        "lang": "en",
+        "ms": 170,
+        "rank": 1,
+        "top5": [
+          "ADR-0045-code-quality-gates-ratchet",
+          "2026-12-13-story-design-skill-design",
+          "2026-12-12-critical-audit-remediation-design",
+          "2026-08-26-execute-roadmap-quality-tokens-design",
+          "2026-10-16-requirements-review-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q21",
+        "lang": "pl",
+        "ms": 144,
+        "rank": 1,
+        "top5": [
+          "2026-12-13-stg-agent-readonly-access-design",
+          "ADR-0047-stg-agent-readonly-access",
+          "2026-11-23-prd-promotion-design",
+          "2026-11-11-central-postgres-upgrade-design",
+          "ADR-0031-release-tracking-and-promotion"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q22",
+        "lang": "pl",
+        "ms": 186,
+        "rank": 1,
+        "top5": [
+          "2026-08-31-child-consent-architecture-design",
+          "2026-09-03-consent-document-import-export-design",
+          "ADR-0014-child-consent-append-only-jurisdiction",
+          "2026-08-31-f4a-10d-consent-gates-design",
+          "2026-12-12-terms-acceptance-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q23",
+        "lang": "en",
+        "ms": 136,
+        "rank": 2,
+        "top5": [
+          "2026-11-23-prd-promotion-design",
+          "ADR-0035-full-child-purge-erasure",
+          "2026-11-17-f4a-12-purge-full-design",
+          "2026-08-31-child-consent-architecture-design",
+          "ADR-0022-admin-qa-child-wipe-skips-restoration"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q24",
+        "lang": "pl",
+        "ms": 154,
+        "rank": 2,
+        "top5": [
+          "2026-11-06-tts-provider-failover-design",
+          "2026-09-13-elevenlabs-pcm-streaming-design",
+          "2026-09-13-iphone-mp3-mse-fallback-design",
+          "2026-05-31-llm-debug-dashboard-design",
+          "2026-07-07-gemini-pcm-web-audio-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q25",
+        "lang": "en",
+        "ms": 130,
+        "rank": 1,
+        "top5": [
+          "2026-11-06-tts-provider-failover-design",
+          "2026-08-05-chirp3-stt-provider-design",
+          "2026-11-05-character-image-safety-rewrite-design",
+          "2026-11-19-engagement-provider-unavailable-fallback-design",
+          "2026-07-04-tts-provider-gemini-cloud-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q26",
+        "lang": "pl",
+        "ms": 98,
+        "rank": 1,
+        "top5": [
+          "2026-10-22-ipad-pwa-wake-lock-design",
+          "2026-11-06-tts-provider-failover-design",
+          "2026-11-01-child-camera-permission-design",
+          "2026-12-12-ai-intro-audio-design",
+          "2026-11-01-child-welcome-rebuild-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q27",
+        "lang": "en",
+        "ms": 125,
+        "rank": 1,
+        "top5": [
+          "ADR-0021-automated-parent-emails-safety",
+          "2026-09-15-parent-onboarding-emails-design",
+          "2026-12-11-onboarding-email-cta-click-tracking-design",
+          "2026-09-16-stg-konfigurowalny-interwa-reminderow-pa-design",
+          "2026-11-04-welcome-email-layout-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q28",
+        "lang": "pl",
+        "ms": 124,
+        "rank": 2,
+        "top5": [
+          "2026-04-25-design-system-design",
+          "ADR-0023-ui-composition-first",
+          "2026-12-13-parent-login-redesign-design",
+          "2026-11-04-parent-feedback-survey-design",
+          "2026-04-25-design-system-completion-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q29",
+        "lang": "en",
+        "ms": 124,
+        "rank": 1,
+        "top5": [
+          "ADR-0033-provider-prompt-cache",
+          "2026-10-27-prompt-token-fill-design",
+          "2026-10-31-llm-prompt-cache-design",
+          "2026-10-29-turn-script-timing-design",
+          "2026-10-30-openai-reasoning-effort-none-minimal-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q30",
+        "lang": "pl",
+        "ms": 140,
+        "rank": 1,
+        "top5": [
+          "ADR-0044-parent-terms-acceptance",
+          "2026-12-12-terms-acceptance-design",
+          "2026-10-29-parent-child-settings-design",
+          "2026-08-31-child-consent-architecture-design",
+          "ADR-0014-child-consent-append-only-jurisdiction"
+        ],
+        "staleTop5": []
+      }
+    ]
+  },
+  "nocuration_hybrid": {
+    "hit1": 0.5333333333333333,
+    "hit3": 0.8666666666666667,
+    "hit5": 0.9,
+    "hit5_pl": 0.875,
+    "hit5_en": 0.9285714285714286,
+    "mrr": 0.700925925925926,
+    "p50_ms": 142,
+    "p95_ms": 177,
+    "max_ms": 198,
+    "stale_in_top5": [
+      "q05",
+      "q06",
+      "q07"
+    ],
+    "rows": [
+      {
+        "id": "q01",
+        "lang": "pl",
+        "ms": 129,
+        "rank": 2,
+        "top5": [
+          "2026-04-13-test-suite-design",
+          "ADR-0004-test-suite-vitest",
+          "ADR-0001-workspace-no-monorepo-tooling",
+          "2026-06-13-staging-vps-deployment-design",
+          "2026-09-17-hero-name-consistency-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q02",
+        "lang": "en",
+        "ms": 99,
+        "rank": 4,
+        "top5": [
+          "2026-06-13-staging-vps-deployment-design",
+          "2026-08-31-f4a-10e-consent-mail-design",
+          "2026-04-13-test-suite-design",
+          "ADR-0004-test-suite-vitest",
+          "2026-10-16-requirements-review-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q03",
+        "lang": "pl",
+        "ms": 165,
+        "rank": 1,
+        "top5": [
+          "ADR-0006",
+          "2026-11-23-prd-promotion-design",
+          "2026-11-23-deploy-gate-stg-design",
+          "2026-08-31-f4a-10b-consent-service-design",
+          "2026-06-13-staging-vps-deployment-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q04",
+        "lang": "en",
+        "ms": 129,
+        "rank": 9,
+        "top5": [
+          "2026-07-08-admin-workbench-removal-design",
+          "2026-10-09-f4a-01-content-safety-design",
+          "2026-11-19-napraw-podmiane-pytania-o-miejsce-przy-5-design",
+          "2026-05-25-child-story-orchestrator-parity-design",
+          "2026-10-31-llm-prompt-cache-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q05",
+        "lang": "pl",
+        "ms": 177,
+        "rank": 1,
+        "top5": [
+          "ADR-0009-legacy-decommission",
+          "2026-08-28-f36-07-engagement-transcribe-vocab-design",
+          "2026-08-31-f4a-10a-consent-schema-design",
+          "ADR-0002-workspace-mdd-documentation",
+          "ADR-0001-workspace-no-monorepo-tooling"
+        ],
+        "staleTop5": [
+          "ADR-0001-workspace-no-monorepo-tooling"
+        ]
+      },
+      {
+        "id": "q06",
+        "lang": "en",
+        "ms": 150,
+        "rank": 3,
+        "top5": [
+          "ADR-0003-workspace-pnpm-decision",
+          "ADR-0001-workspace-no-monorepo-tooling",
+          "ADR-0009-legacy-decommission",
+          "2026-06-13-staging-vps-deployment-design",
+          "ADR-0004-test-suite-vitest"
+        ],
+        "staleTop5": [
+          "ADR-0003-workspace-pnpm-decision",
+          "ADR-0001-workspace-no-monorepo-tooling"
+        ]
+      },
+      {
+        "id": "q07",
+        "lang": "pl",
+        "ms": 160,
+        "rank": null,
+        "top5": [
+          "2026-10-11-open-session-continue-design",
+          "2026-09-18-journey-filter-and-session-resume-design",
+          "2026-10-30-watch-session-interrupt-design",
+          "2026-09-21-parent-journey-story-timeline-design",
+          "2026-09-20-parent-journey-detail-recap-design"
+        ],
+        "staleTop5": [
+          "2026-09-18-journey-filter-and-session-resume-design"
+        ]
+      },
+      {
+        "id": "q08",
+        "lang": "en",
+        "ms": 146,
+        "rank": 2,
+        "top5": [
+          "2026-10-11-open-session-continue-design",
+          "ADR-0026-open-session-continue",
+          "2026-10-11-f3-27-open-session-continue-design",
+          "ADR-0019-session-lifecycle-and-parent-timeline",
+          "2026-11-06-tts-provider-failover-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q09",
+        "lang": "pl",
+        "ms": 155,
+        "rank": null,
+        "top5": [
+          "2026-11-11-scene-image-turn-job-design",
+          "2026-07-28-minibook-design",
+          "2026-09-18-app-canvas-background-design",
+          "2026-10-30-watch-session-interrupt-design",
+          "2026-10-09-wdroz-minibook-ai-cover-zgodnie-z-planem-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q10",
+        "lang": "en",
+        "ms": 148,
+        "rank": 3,
+        "top5": [
+          "2026-09-14-f1-8-elevenlabs-pcm-streaming-design",
+          "2026-09-13-elevenlabs-pcm-streaming-design",
+          "ADR-0020-tts-wire-format-pcm-contract",
+          "2026-07-04-tts-provider-gemini-cloud-design",
+          "2026-07-07-gemini-pcm-web-audio-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q11",
+        "lang": "pl",
+        "ms": 198,
+        "rank": 1,
+        "top5": [
+          "2026-10-14-f3-28-subscription-plans-credits-design",
+          "2026-10-12-subscription-plans-credits-design",
+          "2026-10-30-watch-session-interrupt-design",
+          "2026-09-19-parent-start-screen-design",
+          "ADR-0025-credit-ledger-entitlements"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q12",
+        "lang": "en",
+        "ms": 137,
+        "rank": 1,
+        "top5": [
+          "ADR-0027-content-safety-pipeline",
+          "2026-10-28-classifier-safety-settings-off-design",
+          "2026-10-09-f4a-01-content-safety-design",
+          "2026-10-16-f4a-01-content-safety-follow-up-post-cod-design",
+          "2026-10-22-moderation-classifier-no-hard-timeout-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q13",
+        "lang": "pl",
+        "ms": 163,
+        "rank": 1,
+        "top5": [
+          "2026-10-15-global-text-model-selection-design",
+          "2026-10-20-text-reasoning-level-design",
+          "2026-10-31-story-json-schema-design",
+          "ADR-0028-global-text-model-selection",
+          "2026-12-11-story-template-text-sandbox-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q14",
+        "lang": "en",
+        "ms": 148,
+        "rank": 1,
+        "top5": [
+          "ADR-0030-product-durability",
+          "2026-12-14-story-challenge-catalog-design",
+          "2026-12-13-story-design-skill-design",
+          "2026-11-19-character-appearance-intent-design",
+          "2026-12-13-story-design-skill-review"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q15",
+        "lang": "pl",
+        "ms": 113,
+        "rank": 2,
+        "top5": [
+          "2026-11-11-central-postgres-upgrade-design",
+          "ADR-0031-release-tracking-and-promotion",
+          "2026-11-23-prd-promotion-design",
+          "2026-10-28-release-tracking-design",
+          "2026-09-24-parent-watch-session-preview-shell-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q16",
+        "lang": "en",
+        "ms": 130,
+        "rank": 2,
+        "top5": [
+          "2026-07-07-gemini-pcm-web-audio-design",
+          "ADR-0034-glitchtip-error-tracking",
+          "2026-09-18-glitchtip-error-tracking-design",
+          "2026-11-16-tap-plus-na-pickerze-postaci-stworz-nowa-design",
+          "2026-11-24-parent-entitlements-plan-guard-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q17",
+        "lang": "pl",
+        "ms": 92,
+        "rank": 1,
+        "top5": [
+          "ADR-0039-prd-dedicated-host",
+          "ADR-0020-tts-wire-format-pcm-contract",
+          "2026-12-04-prd-launch-hardening-design",
+          "2026-11-23-prd-promotion-design",
+          "2026-06-13-staging-vps-deployment-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q18",
+        "lang": "en",
+        "ms": 108,
+        "rank": 2,
+        "top5": [
+          "2026-04-25-character-creation-api-design",
+          "2026-11-25-private-media-presigned-design",
+          "2026-06-13-staging-vps-deployment-design",
+          "2026-11-23-prd-promotion-design",
+          "ADR-0040-private-media-presigned-in-api"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q19",
+        "lang": "pl",
+        "ms": 138,
+        "rank": 1,
+        "top5": [
+          "2026-11-30-story-template-archive-design",
+          "ADR-0042-story-template-archive-no-hard-delete",
+          "2026-12-14-story-challenge-catalog-design",
+          "2026-10-31-llm-prompt-cache-design",
+          "2026-12-11-story-template-text-sandbox-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q20",
+        "lang": "en",
+        "ms": 158,
+        "rank": 1,
+        "top5": [
+          "ADR-0045-code-quality-gates-ratchet",
+          "2026-12-13-story-design-skill-design",
+          "2026-12-12-critical-audit-remediation-design",
+          "2026-08-26-execute-roadmap-quality-tokens-design",
+          "2026-10-16-requirements-review-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q21",
+        "lang": "pl",
+        "ms": 144,
+        "rank": 1,
+        "top5": [
+          "2026-12-13-stg-agent-readonly-access-design",
+          "2026-11-11-central-postgres-upgrade-design",
+          "ADR-0047-stg-agent-readonly-access",
+          "2026-12-13-stg-agent-readonly-access-review",
+          "2026-10-28-release-tracking-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q22",
+        "lang": "pl",
+        "ms": 156,
+        "rank": 1,
+        "top5": [
+          "2026-08-31-child-consent-architecture-design",
+          "ADR-0014-child-consent-append-only-jurisdiction",
+          "2026-12-12-terms-acceptance-design",
+          "2026-10-29-parent-child-settings-design",
+          "2026-08-31-f4a-10d-consent-gates-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q23",
+        "lang": "en",
+        "ms": 102,
+        "rank": 2,
+        "top5": [
+          "2026-11-23-prd-promotion-design",
+          "ADR-0035-full-child-purge-erasure",
+          "2026-11-17-f4a-12-purge-full-design",
+          "ADR-0022-admin-qa-child-wipe-skips-restoration",
+          "2026-08-31-child-consent-architecture-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q24",
+        "lang": "pl",
+        "ms": 163,
+        "rank": 2,
+        "top5": [
+          "2026-11-06-tts-provider-failover-design",
+          "2026-09-13-elevenlabs-pcm-streaming-design",
+          "2026-09-14-f1-8-elevenlabs-pcm-streaming-design",
+          "2026-11-19-odtwarzania-g-osu-przy-tworzeniu-kolejne-design",
+          "2026-07-07-gemini-pcm-web-audio-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q25",
+        "lang": "en",
+        "ms": 101,
+        "rank": 1,
+        "top5": [
+          "2026-11-06-tts-provider-failover-design",
+          "2026-08-05-chirp3-stt-provider-design",
+          "2026-07-04-tts-provider-gemini-cloud-design",
+          "2026-08-28-f36-05-stt-vocabulary-merge-design",
+          "2026-08-28-f36-02-stt-provider-whitelist-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q26",
+        "lang": "pl",
+        "ms": 125,
+        "rank": 1,
+        "top5": [
+          "2026-10-22-ipad-pwa-wake-lock-design",
+          "2026-11-01-child-camera-permission-design",
+          "2026-11-06-tts-provider-failover-design",
+          "2026-11-01-child-welcome-rebuild-design",
+          "2026-12-12-ai-intro-audio-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q27",
+        "lang": "en",
+        "ms": 105,
+        "rank": 1,
+        "top5": [
+          "ADR-0021-automated-parent-emails-safety",
+          "2026-09-15-parent-onboarding-emails-design",
+          "2026-12-11-onboarding-email-cta-click-tracking-design",
+          "2026-11-04-welcome-email-layout-design",
+          "2026-08-31-f4a-10e-consent-mail-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q28",
+        "lang": "pl",
+        "ms": 143,
+        "rank": 2,
+        "top5": [
+          "2026-04-25-design-system-design",
+          "ADR-0023-ui-composition-first",
+          "2026-09-10-f1.6-02-i18n-english-design",
+          "2026-09-11-child-profile-form-cleanup-design",
+          "2026-09-14-pwa-install-ux-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q29",
+        "lang": "en",
+        "ms": 134,
+        "rank": 1,
+        "top5": [
+          "ADR-0033-provider-prompt-cache",
+          "2026-10-31-llm-prompt-cache-design",
+          "2026-10-29-turn-script-timing-design",
+          "2026-10-30-openai-reasoning-effort-none-minimal-design",
+          "2026-10-20-text-reasoning-level-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q30",
+        "lang": "pl",
+        "ms": 142,
+        "rank": 1,
+        "top5": [
+          "ADR-0044-parent-terms-acceptance",
+          "2026-12-12-terms-acceptance-design",
+          "2026-12-12-terms-acceptance-review",
+          "2026-10-29-parent-child-settings-design",
+          "2026-08-31-child-consent-architecture-design"
+        ],
+        "staleTop5": []
+      }
+    ]
+  },
+  "nocuration_vector": {
+    "hit1": 0.7333333333333333,
+    "hit3": 0.8666666666666667,
+    "hit5": 0.9,
+    "hit5_pl": 0.875,
+    "hit5_en": 0.9285714285714286,
+    "mrr": 0.7958333333333333,
+    "p50_ms": 113,
+    "p95_ms": 148,
+    "max_ms": 155,
+    "stale_in_top5": [
+      "q05",
+      "q06",
+      "q07",
+      "q08"
+    ],
+    "rows": [
+      {
+        "id": "q01",
+        "lang": "pl",
+        "ms": 86,
+        "rank": 1,
+        "top5": [
+          "ADR-0004-test-suite-vitest",
+          "ADR-0001-workspace-no-monorepo-tooling",
+          "2026-06-13-staging-vps-deployment-design",
+          "2026-09-17-hero-name-consistency-design",
+          "2026-04-13-test-suite-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q02",
+        "lang": "en",
+        "ms": 82,
+        "rank": 3,
+        "top5": [
+          "2026-04-13-test-suite-design",
+          "2026-08-31-f4a-10e-consent-mail-design",
+          "ADR-0004-test-suite-vitest",
+          "2026-10-16-requirements-review-design",
+          "2026-09-17-hero-name-consistency-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q03",
+        "lang": "pl",
+        "ms": 113,
+        "rank": 1,
+        "top5": [
+          "ADR-0006",
+          "2026-06-13-staging-vps-deployment-design",
+          "2026-11-23-prd-promotion-design",
+          "2026-11-23-execute-task-all-kontynuuj-task-4-z-plan-design",
+          "2026-12-04-prd-launch-hardening-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q04",
+        "lang": "en",
+        "ms": 80,
+        "rank": null,
+        "top5": [
+          "2026-05-25-child-story-orchestrator-parity-design",
+          "2026-04-21-hono-story-ai-design",
+          "ADR-0028-global-text-model-selection",
+          "2026-10-29-turn-script-streaming-early-narration-design",
+          "2026-10-31-llm-prompt-cache-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q05",
+        "lang": "pl",
+        "ms": 117,
+        "rank": 1,
+        "top5": [
+          "ADR-0009-legacy-decommission",
+          "ADR-0002-workspace-mdd-documentation",
+          "ADR-0001-workspace-no-monorepo-tooling",
+          "2026-07-08-admin-workbench-removal-design",
+          "2026-11-04-welcome-email-layout-design"
+        ],
+        "staleTop5": [
+          "ADR-0001-workspace-no-monorepo-tooling"
+        ]
+      },
+      {
+        "id": "q06",
+        "lang": "en",
+        "ms": 116,
+        "rank": 3,
+        "top5": [
+          "ADR-0001-workspace-no-monorepo-tooling",
+          "ADR-0003-workspace-pnpm-decision",
+          "ADR-0009-legacy-decommission",
+          "2026-06-13-staging-vps-deployment-design",
+          "ADR-0004-test-suite-vitest"
+        ],
+        "staleTop5": [
+          "ADR-0001-workspace-no-monorepo-tooling",
+          "ADR-0003-workspace-pnpm-decision"
+        ]
+      },
+      {
+        "id": "q07",
+        "lang": "pl",
+        "ms": 94,
+        "rank": null,
+        "top5": [
+          "2026-09-18-journey-filter-and-session-resume-design",
+          "2026-10-30-watch-session-interrupt-design",
+          "2026-09-21-parent-journey-story-timeline-design",
+          "2026-09-20-parent-journey-detail-recap-design",
+          "2026-09-10-parent-session-timeline-design"
+        ],
+        "staleTop5": [
+          "2026-09-18-journey-filter-and-session-resume-design"
+        ]
+      },
+      {
+        "id": "q08",
+        "lang": "en",
+        "ms": 141,
+        "rank": 4,
+        "top5": [
+          "2026-10-11-open-session-continue-design",
+          "2026-05-26-parent-session-cancel-design",
+          "2026-09-18-journey-filter-and-session-resume-design",
+          "ADR-0026-open-session-continue",
+          "2026-10-30-watch-session-interrupt-design"
+        ],
+        "staleTop5": [
+          "2026-09-18-journey-filter-and-session-resume-design"
+        ]
+      },
+      {
+        "id": "q09",
+        "lang": "pl",
+        "ms": 137,
+        "rank": 8,
+        "top5": [
+          "2026-07-28-minibook-design",
+          "2026-10-09-wdroz-minibook-ai-cover-zgodnie-z-planem-design",
+          "2026-08-11-minibook-narrative-context-design",
+          "2026-09-05-minibook-page-continuity-design",
+          "2026-11-11-scene-image-turn-job-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q10",
+        "lang": "en",
+        "ms": 96,
+        "rank": 3,
+        "top5": [
+          "2026-07-04-tts-provider-gemini-cloud-design",
+          "2026-09-13-elevenlabs-pcm-streaming-design",
+          "ADR-0020-tts-wire-format-pcm-contract",
+          "2026-09-14-f1-8-elevenlabs-pcm-streaming-design",
+          "2026-07-07-gemini-pcm-web-audio-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q11",
+        "lang": "pl",
+        "ms": 132,
+        "rank": 1,
+        "top5": [
+          "2026-10-14-f3-28-subscription-plans-credits-design",
+          "2026-10-12-subscription-plans-credits-design",
+          "2026-09-19-parent-start-screen-design",
+          "ADR-0025-credit-ledger-entitlements",
+          "2026-12-12-terms-acceptance-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q12",
+        "lang": "en",
+        "ms": 111,
+        "rank": 1,
+        "top5": [
+          "ADR-0027-content-safety-pipeline",
+          "2026-10-09-f4a-01-content-safety-design",
+          "2026-12-12-ai-intro-audio-design",
+          "2026-10-16-f4a-01-content-safety-follow-up-post-cod-design",
+          "2026-10-22-moderation-classifier-no-hard-timeout-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q13",
+        "lang": "pl",
+        "ms": 128,
+        "rank": 1,
+        "top5": [
+          "2026-10-15-global-text-model-selection-design",
+          "2026-10-20-text-reasoning-level-design",
+          "ADR-0028-global-text-model-selection",
+          "2026-12-11-story-template-text-sandbox-design",
+          "2026-11-06-narrative-encoding-guard-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q14",
+        "lang": "en",
+        "ms": 97,
+        "rank": 1,
+        "top5": [
+          "ADR-0030-product-durability",
+          "2026-12-14-story-challenge-catalog-design",
+          "2026-12-13-story-design-skill-design",
+          "2026-11-19-character-appearance-intent-design",
+          "2026-12-13-story-design-skill-review"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q15",
+        "lang": "pl",
+        "ms": 99,
+        "rank": 1,
+        "top5": [
+          "ADR-0031-release-tracking-and-promotion",
+          "2026-11-23-prd-promotion-design",
+          "2026-10-28-release-tracking-design",
+          "2026-09-24-parent-watch-session-preview-shell-design",
+          "2026-06-13-staging-vps-deployment-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q16",
+        "lang": "en",
+        "ms": 81,
+        "rank": 1,
+        "top5": [
+          "ADR-0034-glitchtip-error-tracking",
+          "2026-09-18-glitchtip-error-tracking-design",
+          "2026-09-14-pwa-install-ux-design",
+          "2026-12-12-terms-acceptance-review",
+          "2026-11-01-child-welcome-rebuild-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q17",
+        "lang": "pl",
+        "ms": 97,
+        "rank": 1,
+        "top5": [
+          "ADR-0039-prd-dedicated-host",
+          "ADR-0020-tts-wire-format-pcm-contract",
+          "2026-12-04-prd-launch-hardening-design",
+          "2026-11-23-prd-promotion-design",
+          "2026-06-13-staging-vps-deployment-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q18",
+        "lang": "en",
+        "ms": 104,
+        "rank": 1,
+        "top5": [
+          "2026-11-25-private-media-presigned-design",
+          "ADR-0040-private-media-presigned-in-api",
+          "2026-05-23-engagement-story-pipeline-fixes-design",
+          "2026-05-22-character-evolve-multimodal-design",
+          "2026-05-07-progressive-character-image-generation-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q19",
+        "lang": "pl",
+        "ms": 138,
+        "rank": 1,
+        "top5": [
+          "ADR-0042-story-template-archive-no-hard-delete",
+          "2026-11-30-story-template-archive-design",
+          "2026-07-08-admin-workbench-removal-design",
+          "ADR-0008-admin-cms-only",
+          "2026-09-20-parent-stories-list-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q20",
+        "lang": "en",
+        "ms": 129,
+        "rank": 1,
+        "top5": [
+          "ADR-0045-code-quality-gates-ratchet",
+          "2026-12-12-critical-audit-remediation-design",
+          "2026-08-26-execute-roadmap-quality-tokens-design",
+          "2026-10-16-requirements-review-design",
+          "ADR-0003-workspace-pnpm-decision"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q21",
+        "lang": "pl",
+        "ms": 155,
+        "rank": 1,
+        "top5": [
+          "2026-12-13-stg-agent-readonly-access-design",
+          "ADR-0047-stg-agent-readonly-access",
+          "2026-12-13-stg-agent-readonly-access-review",
+          "2026-10-28-release-tracking-design",
+          "ADR-0031-release-tracking-and-promotion"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q22",
+        "lang": "pl",
+        "ms": 148,
+        "rank": 2,
+        "top5": [
+          "2026-10-29-parent-child-settings-design",
+          "2026-08-31-child-consent-architecture-design",
+          "2026-12-12-terms-acceptance-design",
+          "ADR-0014-child-consent-append-only-jurisdiction",
+          "ADR-0044-parent-terms-acceptance"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q23",
+        "lang": "en",
+        "ms": 109,
+        "rank": 1,
+        "top5": [
+          "ADR-0035-full-child-purge-erasure",
+          "2026-11-17-f4a-12-purge-full-design",
+          "ADR-0022-admin-qa-child-wipe-skips-restoration",
+          "2026-08-31-child-consent-architecture-design",
+          "2026-10-29-parent-child-settings-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q24",
+        "lang": "pl",
+        "ms": 134,
+        "rank": 1,
+        "top5": [
+          "2026-09-13-elevenlabs-pcm-streaming-design",
+          "2026-09-14-f1-8-elevenlabs-pcm-streaming-design",
+          "2026-11-06-tts-provider-failover-design",
+          "2026-11-19-odtwarzania-g-osu-przy-tworzeniu-kolejne-design",
+          "2026-07-07-gemini-pcm-web-audio-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q25",
+        "lang": "en",
+        "ms": 97,
+        "rank": 1,
+        "top5": [
+          "2026-11-06-tts-provider-failover-design",
+          "2026-07-04-tts-provider-gemini-cloud-design",
+          "ADR-0020-tts-wire-format-pcm-contract",
+          "2026-08-28-f36-02-stt-provider-whitelist-design",
+          "2026-09-18-glitchtip-error-tracking-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q26",
+        "lang": "pl",
+        "ms": 95,
+        "rank": 1,
+        "top5": [
+          "2026-10-22-ipad-pwa-wake-lock-design",
+          "2026-11-01-child-welcome-rebuild-design",
+          "2026-12-12-ai-intro-audio-design",
+          "2026-09-24-parent-watch-session-preview-shell-design",
+          "2026-05-26-story-session-hero-parity-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q27",
+        "lang": "en",
+        "ms": 131,
+        "rank": 1,
+        "top5": [
+          "ADR-0021-automated-parent-emails-safety",
+          "2026-09-15-parent-onboarding-emails-design",
+          "2026-12-11-onboarding-email-cta-click-tracking-design",
+          "2026-11-04-welcome-email-layout-design",
+          "2026-08-31-f4a-10e-consent-mail-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q28",
+        "lang": "pl",
+        "ms": 129,
+        "rank": 1,
+        "top5": [
+          "ADR-0023-ui-composition-first",
+          "2026-04-25-design-system-design",
+          "2026-10-30-child-welcome-logo-nunito-design",
+          "2026-09-14-pwa-install-ux-design",
+          "2026-12-12-terms-acceptance-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q29",
+        "lang": "en",
+        "ms": 113,
+        "rank": 1,
+        "top5": [
+          "2026-10-31-llm-prompt-cache-design",
+          "ADR-0033-provider-prompt-cache",
+          "2026-10-27-prompt-token-fill-design",
+          "2026-10-29-turn-script-timing-design",
+          "2026-10-20-text-reasoning-level-design"
+        ],
+        "staleTop5": []
+      },
+      {
+        "id": "q30",
+        "lang": "pl",
+        "ms": 132,
+        "rank": 1,
+        "top5": [
+          "ADR-0044-parent-terms-acceptance",
+          "2026-12-12-terms-acceptance-design",
+          "2026-12-12-terms-acceptance-review",
+          "2026-10-29-parent-child-settings-design",
+          "2026-08-31-child-consent-architecture-design"
+        ],
+        "staleTop5": []
+      }
+    ]
+  }
+}

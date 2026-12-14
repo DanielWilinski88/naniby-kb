@@ -1,0 +1,12 @@
+# Indeks wyszukiwania i modele są lokalne, nie w Git (BRD v0.2)
+*.sqlite
+*.sqlite-*
+*.gguf
+.qmd/
+.cache/
+node_modules/
+pilot/kb/
+pilot/eval/res.json
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,332 @@
+[
+ {
+  "id": "q01",
+  "lang": "pl",
+  "q": "Jakiego frameworka testowego używamy w monorepo?",
+  "expected": [
+   "ADR-0004"
+  ],
+  "lex": "framework testów monorepo",
+  "also_ok": [
+   "2026-04-13-test-suite-design"
+  ]
+ },
+ {
+  "id": "q02",
+  "lang": "en",
+  "q": "Which test runner did we pick for unit and integration tests?",
+  "expected": [
+   "ADR-0004"
+  ],
+  "lex": "test runner unit integration",
+  "also_ok": [
+   "2026-04-13-test-suite-design"
+  ]
+ },
+ {
+  "id": "q03",
+  "lang": "pl",
+  "q": "Gdzie trzymamy DATABASE_URL i REDIS_URL, w pliku .env aplikacji czy w głównym?",
+  "expected": [
+   "ADR-0006"
+  ],
+  "lex": "DATABASE_URL REDIS_URL .env"
+ },
+ {
+  "id": "q04",
+  "lang": "en",
+  "q": "Can the admin panel run story generation or call LLM and TTS at runtime?",
+  "expected": [
+   "ADR-0008"
+  ],
+  "lex": "admin LLM TTS runtime story",
+  "also_ok": [
+   "2026-07-08-admin-workbench-removal-design"
+  ]
+ },
+ {
+  "id": "q05",
+  "lang": "pl",
+  "q": "Jak wygląda struktura repozytorium, czy nadal mamy makietę i workbench v2?",
+  "expected": [
+   "ADR-0009"
+  ],
+  "stale": [
+   "ADR-0001",
+   "ADR-0003"
+  ],
+  "lex": "makieta \"workbench v2\" repozytorium"
+ },
+ {
+  "id": "q06",
+  "lang": "en",
+  "q": "Do we use monorepo tooling like Turborepo or Nx, and what is the workspace layout?",
+  "expected": [
+   "ADR-0009"
+  ],
+  "stale": [
+   "ADR-0001",
+   "ADR-0003"
+  ],
+  "lex": "monorepo Turborepo Nx workspace"
+ },
+ {
+  "id": "q07",
+  "lang": "pl",
+  "q": "Jak długo rodzic może wznowić porzuconą przez dziecko historię?",
+  "expected": [
+   "ADR-0026"
+  ],
+  "stale": [
+   "2026-09-18-journey-filter-and-session-resume-design",
+   "2026-09-18-f1.5-01-journey-filter-session-resume-design"
+  ],
+  "lex": "wznowienie porzucona sesja rodzic",
+  "also_ok": [
+   "2026-10-11-open-session-continue-design",
+   "2026-10-11-f3-27-open-session-continue-design"
+  ]
+ },
+ {
+  "id": "q08",
+  "lang": "en",
+  "q": "What happens when a parent continues an abandoned session on a new device and the old tablet still has the link?",
+  "expected": [
+   "ADR-0026"
+  ],
+  "stale": [
+   "2026-09-18-journey-filter-and-session-resume-design",
+   "2026-09-18-f1.5-01-journey-filter-session-resume-design"
+  ],
+  "lex": "continue abandoned session device",
+  "also_ok": [
+   "2026-10-11-open-session-continue-design",
+   "2026-10-11-f3-27-open-session-continue-design"
+  ]
+ },
+ {
+  "id": "q09",
+  "lang": "pl",
+  "q": "Dlaczego generowanie minibooka działa jako zadanie w tle, a nie w zapytaniu HTTP?",
+  "expected": [
+   "ADR-0011"
+  ],
+  "lex": "minibook zadanie tło",
+  "also_ok": [
+   "2026-07-28-minibook-design"
+  ]
+ },
+ {
+  "id": "q10",
+  "lang": "en",
+  "q": "Which audio format does TTS stream to the child app regardless of provider?",
+  "expected": [
+   "ADR-0020"
+  ],
+  "lex": "TTS audio format stream",
+  "also_ok": [
+   "2026-09-14-f1-8-elevenlabs-pcm-streaming-design",
+   "2026-09-13-elevenlabs-pcm-streaming-design"
+  ]
+ },
+ {
+  "id": "q11",
+  "lang": "pl",
+  "q": "Ile historii dostaje rodzic na start i jak działają kredyty?",
+  "expected": [
+   "ADR-0025",
+   "2026-10-12-subscription-plans-credits-design",
+   "2026-10-14-f3-28-subscription-plans-credits-design"
+  ],
+  "lex": "kredyty historie rodzic plan"
+ },
+ {
+  "id": "q12",
+  "lang": "en",
+  "q": "How do we moderate content between the AI and the child?",
+  "expected": [
+   "ADR-0027",
+   "2026-10-09-f4a-01-content-safety-design"
+  ],
+  "lex": "moderation content safety child"
+ },
+ {
+  "id": "q13",
+  "lang": "pl",
+  "q": "Czy model tekstowy do narracji jest wpisany na sztywno, czy wybieramy go w adminie?",
+  "expected": [
+   "ADR-0028",
+   "2026-10-15-global-text-model-selection-design"
+  ],
+  "lex": "model tekstowy narracja admin"
+ },
+ {
+  "id": "q14",
+  "lang": "en",
+  "q": "What is the rule about YAGNI versus building the durable shape of a feature?",
+  "expected": [
+   "ADR-0030"
+  ],
+  "lex": "YAGNI durable shape"
+ },
+ {
+  "id": "q15",
+  "lang": "pl",
+  "q": "Jak promujemy wydanie ze stagingu na produkcję?",
+  "expected": [
+   "ADR-0031",
+   "2026-11-23-prd-promotion-design",
+   "2026-10-28-release-tracking-design"
+  ],
+  "lex": "promocja wydanie staging produkcja"
+ },
+ {
+  "id": "q16",
+  "lang": "en",
+  "q": "Where do frontend errors from iPad Safari get collected?",
+  "expected": [
+   "ADR-0034",
+   "2026-09-18-glitchtip-error-tracking-design",
+   "2026-11-09-glitchtip-error-tracking-plan"
+  ],
+  "lex": "frontend errors iPad Safari"
+ },
+ {
+  "id": "q17",
+  "lang": "pl",
+  "q": "Na jakim serwerze i u jakiego dostawcy stoi produkcja?",
+  "expected": [
+   "ADR-0039"
+  ],
+  "lex": "produkcja serwer VPS dostawca"
+ },
+ {
+  "id": "q18",
+  "lang": "en",
+  "q": "Why don't we store public S3 URLs of character images in the database anymore?",
+  "expected": [
+   "ADR-0040",
+   "2026-11-25-private-media-presigned-design"
+  ],
+  "lex": "S3 URL images database"
+ },
+ {
+  "id": "q19",
+  "lang": "pl",
+  "q": "Czy można trwale usunąć szablon historii w panelu admina?",
+  "expected": [
+   "ADR-0042",
+   "2026-11-30-story-template-archive-design"
+  ],
+  "lex": "usunięcie szablon historii admin"
+ },
+ {
+  "id": "q20",
+  "lang": "en",
+  "q": "Which linters and quality gates run in pnpm check and what is the baseline ratchet?",
+  "expected": [
+   "ADR-0045"
+  ],
+  "lex": "lint quality gates baseline ratchet"
+ },
+ {
+  "id": "q21",
+  "lang": "pl",
+  "q": "Co agent może robić na stagingu i jakie ma uprawnienia do bazy?",
+  "expected": [
+   "ADR-0047",
+   "2026-12-13-stg-agent-readonly-access-design"
+  ],
+  "lex": "agent staging uprawnienia baza"
+ },
+ {
+  "id": "q22",
+  "lang": "pl",
+  "q": "Jak przechowujemy zgody rodziców i czy opublikowany dokument zgody można edytować?",
+  "expected": [
+   "ADR-0014",
+   "2026-08-31-f4a-10a-consent-schema-design",
+   "2026-08-31-child-consent-architecture-design"
+  ],
+  "lex": "zgody rodzic dokument zgody publikacja"
+ },
+ {
+  "id": "q23",
+  "lang": "en",
+  "q": "How does the full erasure of a child's data work after the grace period?",
+  "expected": [
+   "ADR-0035",
+   "2026-11-17-f4a-12-purge-full-design"
+  ],
+  "lex": "erasure child data grace period"
+ },
+ {
+  "id": "q24",
+  "lang": "pl",
+  "q": "Dlaczego dźwięk na iPhonie się przerywał i jak streamujemy głos z ElevenLabs?",
+  "expected": [
+   "2026-09-14-f1-8-elevenlabs-pcm-streaming-design",
+   "2026-09-13-elevenlabs-pcm-streaming-design",
+   "ADR-0020"
+  ],
+  "lex": "iPhone dźwięk ElevenLabs stream"
+ },
+ {
+  "id": "q25",
+  "lang": "en",
+  "q": "What happens when the main TTS provider fails mid-story?",
+  "expected": [
+   "2026-11-06-tts-provider-failover-design",
+   "2026-11-06-tts-provider-failover-plan"
+  ],
+  "lex": "TTS provider fails"
+ },
+ {
+  "id": "q26",
+  "lang": "pl",
+  "q": "Jak ekran iPada nie gaśnie podczas opowieści?",
+  "expected": [
+   "2026-10-22-ipad-pwa-wake-lock-design"
+  ],
+  "lex": "iPad ekran gaśnie"
+ },
+ {
+  "id": "q27",
+  "lang": "en",
+  "q": "How are automated onboarding emails to parents kept safe from duplicates?",
+  "expected": [
+   "ADR-0021",
+   "2026-09-15-parent-onboarding-emails-design"
+  ],
+  "lex": "onboarding emails duplicates"
+ },
+ {
+  "id": "q28",
+  "lang": "pl",
+  "q": "Kiedy dodajemy nowy komponent do pakietu UI, a kiedy zostawiamy go w aplikacji?",
+  "expected": [
+   "ADR-0023"
+  ],
+  "lex": "komponent pakiet UI aplikacja"
+ },
+ {
+  "id": "q29",
+  "lang": "en",
+  "q": "How do we cache prompts with LLM providers to cut input token cost?",
+  "expected": [
+   "ADR-0033",
+   "2026-10-31-llm-prompt-cache-design"
+  ],
+  "lex": "prompt cache provider tokens"
+ },
+ {
+  "id": "q30",
+  "lang": "pl",
+  "q": "Jak rodzic akceptuje regulamin i co się dzieje przy nowej wersji regulaminu?",
+  "expected": [
+   "ADR-0044",
+   "2026-12-12-terms-acceptance-design"
+  ],
+  "lex": "regulamin akceptacja wersja"
+ }
+]
