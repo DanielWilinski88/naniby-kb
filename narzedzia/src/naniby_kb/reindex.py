@@ -12,6 +12,7 @@ import json
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 from typing import Any
 
 from .config import Paths, load_paths, qmd_env
@@ -55,38 +56,68 @@ def head_commit(paths: Paths) -> str | None:
     return out.strip() if out else None
 
 
+def code_head(paths: Paths) -> str | None:
+    if paths.code is None:
+        return None
+    out = try_git(paths.code, "rev-parse", "HEAD")
+    return out.strip() if out else None
+
+
 def state(paths: Paths) -> dict[str, Any]:
     stamp = read_stamp(paths)
     head = head_commit(paths)
     fp = fingerprint(paths)
+    chead = code_head(paths)
     return {
         "stamp": stamp,
         "head": head,
         "fingerprint": fp,
         "stale": stamp is None or stamp.get("commit") != head or stamp.get("fingerprint") != fp,
+        "code_head": chead,
+        "code_stale": paths.code is not None and (stamp is None or stamp.get("code_commit") != chead),
         "embedded": bool(stamp and stamp.get("embedded")),
     }
 
 
-def _qmd(paths: Paths, *args: str, timeout: float | None, log) -> None:
+def _qmd(paths: Paths, *args: str, timeout: float | None, log, cwd: Path | None = None) -> None:
     exe = shutil.which("qmd")
     if exe is None:
         raise RuntimeError("nie znaleziono programu qmd (npm i -g @tobilu/qmd@2.9.0)")
     log(f"qmd {' '.join(args)}")
-    res = subprocess.run([exe, *args], cwd=paths.docs, env=qmd_env(paths.docs), capture_output=True, text=True,
+    where = cwd or paths.docs
+    res = subprocess.run([exe, *args], cwd=where, env=qmd_env(where), capture_output=True, text=True,
                          encoding="utf-8", errors="replace", timeout=timeout)
     if res.returncode != 0:
         raise RuntimeError(f"qmd {args[0]} zakończył się błędem: {(res.stderr or res.stdout).strip()[-800:]}")
 
 
-def run(paths: Paths, *, embed: bool = True, log=print) -> dict[str, Any]:
+def run_code(paths: Paths, *, embed: bool = True, log=print) -> str | None:
+    """Indeks dokumentacji repo kodu (osobny, nazwany indeks qmd). Zwraca commit repo kodu."""
+    from .code_docs import CODE_INDEX, write_config  # wymaga PyYAML; doctor tego nie importuje
+
+    if paths.code is None:
+        return None
+    if not paths.code.is_dir():
+        raise RuntimeError(f"CODE_REPO_PATH nie istnieje: {paths.code}")
+    write_config(paths)
+    chead = code_head(paths)
+    _qmd(paths, "--index", CODE_INDEX, "update", timeout=600, log=log, cwd=paths.code)
+    if embed:
+        _qmd(paths, "--index", CODE_INDEX, "embed", "--timeout", "0", timeout=None, log=log, cwd=paths.code)
+    return chead
+
+
+def run(paths: Paths, *, embed: bool = True, code: bool = True, log=print) -> dict[str, Any]:
     head = head_commit(paths)
     fp = fingerprint(paths)
     _qmd(paths, "update", timeout=600, log=log)
     if embed:
         # --timeout 0: bez limitu 30 min (pierwsze indeksowanie na CPU trwa godzinami).
         _qmd(paths, "embed", "--timeout", "0", timeout=None, log=log)
-    stamp = {"commit": head, "fingerprint": fp, "embedded": embed, "at": dt.datetime.now().isoformat(timespec="seconds")}
+    prev = read_stamp(paths) or {}
+    code_commit = run_code(paths, embed=embed, log=log) if code else prev.get("code_commit")
+    stamp = {"commit": head, "fingerprint": fp, "embedded": embed, "code_commit": code_commit,
+             "at": dt.datetime.now().isoformat(timespec="seconds")}
     paths.stamp.parent.mkdir(parents=True, exist_ok=True)
     paths.stamp.write_text(json.dumps(stamp, indent=2), encoding="utf-8")
     return stamp
@@ -98,7 +129,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--jesli-trzeba", action="store_true", help="nic nie rób, gdy indeks jest aktualny")
     a = ap.parse_args(argv)
     paths = load_paths()
-    if a.jesli_trzeba and not state(paths)["stale"]:
+    st = state(paths)
+    if a.jesli_trzeba and not st["stale"] and not st["code_stale"]:
         print("Indeks jest aktualny.")
         return 0
     try:

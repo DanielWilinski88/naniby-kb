@@ -4,6 +4,8 @@ Uruchomienie (klient MCP): uv run --project <repo>/narzedzia naniby-kb-mcp
 """
 from __future__ import annotations
 
+import functools
+import inspect
 import os
 import sys
 from collections.abc import AsyncIterator
@@ -13,10 +15,14 @@ from typing import Any
 
 import anyio
 from mcp.server.mcpserver import Context, MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 
-from . import changes, history, reindex
+from . import changes, code_docs, history, prompts, reindex
 from .config import ALL_COLLECTIONS, DEFAULT_COLLECTIONS, Paths, load_paths
-from .qmd import QmdBackend, read_document
+from .gitutil import GitError, user_identity
+from .proposals import ProposalError
+from .proposals import propose_note as _propose_note
+from .qmd import QmdBackend, SearchUnavailable, read_document
 
 REINDEX_EVERY_S = 60
 
@@ -25,20 +31,25 @@ robocze/ (draft, unreviewed: oznaczaj jako niezatwierdzone) > archiwum/ (tylko h
 - search: domyślne wyszukiwanie w kanon + robocze.
 - get_document: pełna treść pliku.
 - whats_new: co zmienił drugi założyciel (domyślnie 7 dni).
-- check_historical_context: czy pomysł był już rozważany lub odrzucony (archiwum)."""
+- check_historical_context: czy pomysł był już rozważany lub odrzucony (archiwum).
+- propose_note: zapis propozycji na gałęzi ai/* do przeglądu w PR (nigdy na main).
+- kolekcja "kod" w search: dokumentacja techniczna repo kodu (yoomi), jeśli skonfigurowana.
+Prompty: log_decision (zapis decyzji z rozmowy), check_code_impact (wpływ zmiany na kod)."""
 
 
 @dataclass
 class AppState:
     paths: Paths
     qmd: QmdBackend
+    code: QmdBackend | None
 
 
 async def _keep_index_fresh(paths: Paths) -> None:
     """Po pull/merge nowy plik ma sam trafić do lokalnego indeksu (kryterium akceptacji v0.3)."""
     while True:
         try:
-            if reindex.state(paths)["stale"]:
+            st = reindex.state(paths)
+            if st["stale"] or st["code_stale"]:
                 await anyio.to_thread.run_sync(lambda: reindex.run(paths, log=lambda m: print(m, file=sys.stderr)))
         except Exception as exc:  # indeks to tło: błąd logujemy, narzędzia działają dalej
             print(f"naniby-kb: aktualizacja indeksu nie powiodła się: {exc}", file=sys.stderr)
@@ -50,16 +61,48 @@ async def lifespan(_server: MCPServer) -> AsyncIterator[AppState]:
     paths = load_paths()
     async with anyio.create_task_group() as tg:
         backend = QmdBackend(paths, tg)
+        code = None
+        if paths.code is not None:
+            code = QmdBackend(paths, tg, index=code_docs.CODE_INDEX, base=paths.code,
+                              dirs=code_docs.collection_dirs(paths), label=code_docs.CODE)
         if os.environ.get("NANIBY_KB_AUTO_REINDEX", "1") != "0":
             tg.start_soon(_keep_index_fresh, paths)
         try:
-            yield AppState(paths, backend)
+            yield AppState(paths, backend, code)
         finally:
             backend.close()
+            if code is not None:
+                code.close()
             tg.cancel_scope.cancel()
 
 
 mcp = MCPServer("naniby-kb", instructions=INSTRUCTIONS, lifespan=lifespan)
+
+
+# Błędy, których treść ma zobaczyć użytkownik/model (inne SDK maskuje jako „Error executing tool”).
+USER_ERRORS = (ProposalError, SearchUnavailable, GitError, ValueError, FileNotFoundError)
+
+
+def user_errors(fn):
+    if inspect.iscoroutinefunction(fn):
+        @functools.wraps(fn)
+        async def wrapper(*a, **kw):
+            try:
+                return await fn(*a, **kw)
+            except USER_ERRORS as exc:
+                raise ToolError(_msg(exc)) from exc
+    else:
+        @functools.wraps(fn)
+        def wrapper(*a, **kw):
+            try:
+                return fn(*a, **kw)
+            except USER_ERRORS as exc:
+                raise ToolError(_msg(exc)) from exc
+    return wrapper
+
+
+def _msg(exc: Exception) -> str:
+    return f"nie znaleziono pliku: {exc}" if isinstance(exc, FileNotFoundError) else str(exc)
 
 
 def _state(ctx: Context) -> AppState:
@@ -75,6 +118,7 @@ def _check_collections(collections: list[str] | None, allowed: tuple[str, ...]) 
 
 
 @mcp.tool()
+@user_errors
 async def search(
     query: str,
     ctx: Context,
@@ -86,21 +130,40 @@ async def search(
 
     query: pytanie w języku naturalnym (PL lub EN).
     keywords: opcjonalne słowa kluczowe do wyszukiwania dokładnego (BM25); domyślnie z query.
-    collections: domyślnie ["kanon", "robocze"]; "archiwum" tylko gdy użytkownik prosi o historię.
+    collections: domyślnie ["kanon", "robocze"]; "archiwum" tylko gdy użytkownik prosi o historię;
+      "kod" = dokumentacja techniczna repo kodu (ADR-y, specyfikacje), jeśli skonfigurowana.
     """
     st = _state(ctx)
-    cols = _check_collections(collections, ALL_COLLECTIONS)
-    results = await st.qmd.query(query, keywords=keywords, collections=cols, limit=max(1, min(limit, 20)))
-    return {"query": query, "collections": cols, "results": results}
+    allowed = ALL_COLLECTIONS + ((code_docs.CODE,) if st.code else ())
+    cols = _check_collections(collections, allowed)
+    limit = max(1, min(limit, 20))
+    results: list[dict[str, Any]] = []
+    kb_cols = [c for c in cols if c != code_docs.CODE]
+    if kb_cols:
+        results += await st.qmd.query(query, keywords=keywords, collections=kb_cols, limit=limit)
+    if st.code and code_docs.CODE in cols:
+        results += await st.code.query(query, keywords=keywords, collections=list(st.code.dirs), limit=limit)
+        results.sort(key=lambda r: -r["score"])
+    return {"query": query, "collections": cols, "results": results[:limit]}
 
 
 @mcp.tool()
-def get_document(path: str, ctx: Context) -> str:
-    """Zwraca pełną treść dokumentu .md z repozytorium wiedzy (ścieżka względem repo, np. kanon/cennik.md)."""
-    return read_document(_state(ctx).paths, path)
+@user_errors
+def get_document(path: str, ctx: Context, repo: str = "kb") -> str:
+    """Zwraca pełną treść dokumentu .md (ścieżka względem repo, np. kanon/cennik.md).
+
+    repo: "kb" (repo wiedzy, domyślnie) albo "kod" (repo kodu, tylko odczyt; ścieżki z wyników search).
+    """
+    st = _state(ctx)
+    if repo == code_docs.CODE:
+        if st.paths.code is None:
+            raise ValueError("repo kodu nie jest skonfigurowane (CODE_REPO_PATH)")
+        return read_document(Paths(docs=st.paths.code, code=None), path)
+    return read_document(st.paths, path)
 
 
 @mcp.tool()
+@user_errors
 def whats_new(
     ctx: Context,
     since_date: str | None = None,
@@ -118,6 +181,7 @@ def whats_new(
 
 
 @mcp.tool()
+@user_errors
 async def check_historical_context(idea: str, ctx: Context, keywords: str | None = None, limit: int = 5) -> dict[str, Any]:
     """Tryb Devil's Advocate: czy ten pomysł był już rozważany lub odrzucony.
 
@@ -125,6 +189,35 @@ async def check_historical_context(idea: str, ctx: Context, keywords: str | None
     Zwraca dokumenty z powodem (pole reason albo superseded_by).
     """
     return await history.check_historical_context(_state(ctx).qmd, idea, keywords, max(1, min(limit, 20)))
+
+
+@mcp.tool()
+@user_errors
+def propose_note(path: str, content: str, topic: str, description: str, ctx: Context, branch: str | None = None) -> dict[str, Any]:
+    """Zapisuje propozycję dokumentu (nowego albo zmiany istniejącego) na gałęzi ai/proposal-<temat>-<data>.
+
+    Nigdy nie zapisuje na main ani w kopii roboczej użytkownika; scalenie robi człowiek przez PR (NFR-07).
+    path: np. robocze/decyzje/cena-premium.md (nowe dokumenty tylko w robocze/, status draft).
+    content: cały plik z nagłówkiem YAML (id = nazwa pliku; blok qmd.metadata uzupełni się sam).
+    topic: krótki temat do nazwy gałęzi. description: opis do PR.
+    branch: podaj gałąź ai/... z poprzedniego wywołania, żeby dołożyć kolejny plik do tej samej propozycji.
+    Zwraca gałąź, compare_url do otwarcia PR oraz gotowy tytuł i opis PR.
+    """
+    st = _state(ctx)
+    return _propose_note(st.paths.docs, path=path, content=content, topic=topic, description=description, branch=branch).as_dict()
+
+
+@mcp.prompt()
+def log_decision(ctx: Context, topic: str = "") -> str:
+    """Zapisz decyzje z tej rozmowy jako notatkę (sprawdza konflikty z kanonem, tworzy propozycję na gałęzi ai/*)."""
+    author, _ = user_identity(_state(ctx).paths.docs)
+    return prompts.log_decision(topic, author)
+
+
+@mcp.prompt()
+def check_code_impact(ctx: Context, change: str = "") -> str:
+    """Które moduły i ADR-y w repo kodu trzeba zaktualizować po zmianie w specyfikacji biznesowej."""
+    return prompts.check_code_impact(change, _state(ctx).code is not None)
 
 
 def main() -> None:

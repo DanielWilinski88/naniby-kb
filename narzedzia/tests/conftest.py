@@ -66,6 +66,7 @@ def kb(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     if TEST_MODEL:
         cfg = cfg.replace("hf:Qwen/Qwen3-Embedding-0.6B-GGUF/Qwen3-Embedding-0.6B-Q8_0.gguf", TEST_MODEL)
     (repo / ".qmd" / "index.yml").write_text(cfg, encoding="utf-8")
+    shutil.copyfile(ROOT / ".qmd" / "kod.yml", repo / ".qmd" / "kod.yml")
     (repo / ".gitignore").write_text(".qmd/*\n!.qmd/index.yml\n", encoding="utf-8")
     run_git(repo, "add", ".")
     run_git(repo, "commit", "-q", "-m", "init", date="2026-11-01T10:00:00")
@@ -113,3 +114,18 @@ def indexed_kb(kb: Path) -> Path:
 def _no_background_reindex(monkeypatch: pytest.MonkeyPatch) -> None:
     # Testy nie mogą indeksować prawdziwego repo (serwer bez DOCS_REPO_PATH widzi katalog nad narzedzia/).
     monkeypatch.setenv("NANIBY_KB_AUTO_REINDEX", "0")
+
+
+@pytest.fixture
+def code_repo(kb: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """Minimalne repo kodu (jak yoomi): ADR-y w .ai/decisions, specyfikacje w docs/."""
+    code = tmp_path / "yoomi"
+    subprocess.run(["git", "init", "-q", "-b", "main", str(code)], check=True)
+    commit_file(code, ".ai/decisions/ADR-0005-database-consolidation.md",
+                "# ADR-0005: Konsolidacja baz\n\nJedna baza Postgres dla API; tabela subscriptions trzyma plan i cenę.\n", "adr")
+    commit_file(code, "docs/specs/billing.md", "# Billing\n\nEndpoint POST /api/billing/checkout tworzy płatność za abonament.\n", "spec")
+    commit_file(code, "apps/api/src/billing.ts", "export const PRICE = 29;\n", "code")
+    monkeypatch.setenv("CODE_REPO_PATH", str(code))
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "xdg-config"))
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "xdg-cache"))
+    return code
