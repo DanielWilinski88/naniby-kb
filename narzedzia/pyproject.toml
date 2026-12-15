@@ -16,6 +16,7 @@ naniby-kb-setup = "naniby_kb.setup:main"
 naniby-kb-validate = "naniby_kb.validate:main"
 naniby-kb-cascade = "naniby_kb.cascade:main"
 naniby-kb-conflicts = "naniby_kb.conflicts:main"
+naniby-kb-drift = "naniby_kb.drift:main"
 
 [dependency-groups]
 dev = ["pytest>=8"]

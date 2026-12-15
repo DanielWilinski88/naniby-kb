@@ -1,0 +1,55 @@
+# BRD v0.4 FR-06.3: dryf kodu względem dokumentacji. Codziennie (alarm w ciągu 24 h) i na żądanie.
+# Commit w yoomi dotykający ścieżki z code_refs, nowszy niż `updated` dokumentu → needs_review: true (commit na main).
+# Wymaga sekretu YOOMI_READ_TOKEN: fine-grained token z dostępem tylko do odczytu (Contents: Read) do repo yoomi.
+# Repo kodu nie jest modyfikowane (NFR-09: repozytoria osobno, tylko jawne referencje).
+name: code-drift
+on:
+  schedule:
+    - cron: "15 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: kaskada-refs/heads/main
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Sprawdź token
+        id: token
+        env:
+          T: ${{ secrets.YOOMI_READ_TOKEN }}
+        run: |
+          if [ -z "$T" ]; then
+            echo "::notice::Brak sekretu YOOMI_READ_TOKEN: pomijam wykrywanie dryfu (instrukcja w narzedzia/README.md)."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.ok == 'true'
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.ok == 'true'
+        with:
+          repository: ${{ github.repository_owner }}/yoomi
+          token: ${{ secrets.YOOMI_READ_TOKEN }}
+          path: _yoomi
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        if: steps.token.outputs.ok == 'true'
+      - name: Wykryj dryf
+        if: steps.token.outputs.ok == 'true'
+        run: |
+          uv run --project narzedzia naniby-kb-drift --code _yoomi --apply --markdown "$RUNNER_TEMP/dryf.md"
+          cat "$RUNNER_TEMP/dryf.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit flag
+        if: steps.token.outputs.ok == 'true'
+        run: |
+          if [ -n "$(git status --porcelain -- kanon robocze archiwum)" ]; then
+            git config user.name "naniby-kb bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            { echo "needs_review: dryf kodu (code_refs)"; echo; cat "$RUNNER_TEMP/dryf.md"; } > "$RUNNER_TEMP/msg.txt"
+            git commit -a -F "$RUNNER_TEMP/msg.txt"
+            git push origin HEAD:main
+          fi
