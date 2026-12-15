@@ -38,7 +38,8 @@ def fingerprint(paths: Paths) -> str:
         base = paths.docs / d
         if not base.is_dir():
             continue
-        for p in sorted(base.rglob("*.md")):
+        # Katalog główny (kolekcja stan) to tylko pliki .md na najwyższym poziomie, nie całe repo.
+        for p in sorted(base.glob("*.md") if d in (".", "") else base.rglob("*.md")):
             st = p.stat()
             h.update(f"{p.relative_to(paths.docs).as_posix()}|{st.st_size}|{st.st_mtime_ns}\n".encode())
     return h.hexdigest()

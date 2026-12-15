@@ -78,3 +78,10 @@ def test_stdio_server_starts(kb):
     params = StdioServerParameters(command=sys.executable, args=["-m", "naniby_kb.server"], env={"DOCS_REPO_PATH": str(kb), "NANIBY_KB_AUTO_REINDEX": "0"})
     res, _ = call("whats_new", {"last_days": 30}, target=params)
     assert not res.is_error
+
+
+@needs_model
+def test_state_is_searchable_by_default(indexed_kb):
+    res, _ = call("search", {"query": "jaki jest aktualny cel i kto co robi", "keywords": "cel trakcie"})
+    paths = [r["path"] for r in res.structured_content["results"]]
+    assert "STATE.md" in paths, paths

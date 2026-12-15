@@ -17,8 +17,8 @@ import anyio
 from mcp.server.mcpserver import Context, MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
-from . import changes, code_docs, history, prompts, reindex
-from .config import ALL_COLLECTIONS, DEFAULT_COLLECTIONS, Paths, load_paths
+from . import changes, code_docs, history, prompts, reindex, state
+from .config import DEFAULT_COLLECTIONS, SEARCH_COLLECTIONS, Paths, load_paths
 from .gitutil import GitError, user_identity
 from .proposals import ProposalError
 from .proposals import propose_note as _propose_note
@@ -34,7 +34,9 @@ robocze/ (draft, unreviewed: oznaczaj jako niezatwierdzone) > archiwum/ (tylko h
 - check_historical_context: czy pomysł był już rozważany lub odrzucony (archiwum).
 - propose_note: zapis propozycji na gałęzi ai/* do przeglądu w PR (nigdy na main).
 - kolekcja "kod" w search: dokumentacja techniczna repo kodu (yoomi), jeśli skonfigurowana.
-Prompty: log_decision (zapis decyzji z rozmowy), check_code_impact (wpływ zmiany na kod)."""
+- get_current_focus: wywołaj na starcie rozmowy o pracy nad Naniby (STATE.md + dokumenty do przeglądu).
+- handoff: podsumowanie dnia do STATE.md (tylko własna sekcja autora).
+Prompty: log_decision, check_code_impact, handoff."""
 
 
 @dataclass
@@ -80,7 +82,7 @@ mcp = MCPServer("naniby-kb", instructions=INSTRUCTIONS, lifespan=lifespan)
 
 
 # Błędy, których treść ma zobaczyć użytkownik/model (inne SDK maskuje jako „Error executing tool”).
-USER_ERRORS = (ProposalError, SearchUnavailable, GitError, ValueError, FileNotFoundError)
+USER_ERRORS = (ProposalError, state.StateError, SearchUnavailable, GitError, ValueError, FileNotFoundError)
 
 
 def user_errors(fn):
@@ -130,11 +132,11 @@ async def search(
 
     query: pytanie w języku naturalnym (PL lub EN).
     keywords: opcjonalne słowa kluczowe do wyszukiwania dokładnego (BM25); domyślnie z query.
-    collections: domyślnie ["kanon", "robocze"]; "archiwum" tylko gdy użytkownik prosi o historię;
+    collections: domyślnie ["stan", "kanon", "robocze"] (stan = STATE.md); "archiwum" tylko gdy użytkownik prosi o historię;
       "kod" = dokumentacja techniczna repo kodu (ADR-y, specyfikacje), jeśli skonfigurowana.
     """
     st = _state(ctx)
-    allowed = ALL_COLLECTIONS + ((code_docs.CODE,) if st.code else ())
+    allowed = SEARCH_COLLECTIONS + ((code_docs.CODE,) if st.code else ())
     cols = _check_collections(collections, allowed)
     limit = max(1, min(limit, 20))
     results: list[dict[str, Any]] = []
@@ -205,6 +207,38 @@ def propose_note(path: str, content: str, topic: str, description: str, ctx: Con
     """
     st = _state(ctx)
     return _propose_note(st.paths.docs, path=path, content=content, topic=topic, description=description, branch=branch).as_dict()
+
+
+@mcp.tool()
+@user_errors
+def get_current_focus(ctx: Context) -> dict[str, Any]:
+    """Bieżący kontekst operacyjny: STATE.md z GitHuba (cel, kto co robi, blokery) i dokumenty z needs_review: true.
+
+    Wywołaj na początku rozmowy o pracy nad Naniby, żeby osadzić odpowiedzi w aktualnym stanie.
+    """
+    return state.current_focus(_state(ctx).paths)
+
+
+@mcp.tool()
+@user_errors
+def handoff(ctx: Context, section_text: str | None = None, hours: int = 24) -> dict[str, Any]:
+    """Przekazanie pałeczki: aktualizuje w STATE.md wyłącznie sekcję „W trakcie - <ja>”.
+
+    Bez section_text: zwraca moje commity z ostatnich `hours` godzin (repo wiedzy i repo kodu)
+    oraz obecną treść mojej sekcji, żebyś napisał nową.
+    Z section_text: zapisuje sekcję (commit samego STATE.md na main, ponawiany przy wyścigu).
+    Pokaż użytkownikowi treść przed zapisem.
+    """
+    paths = _state(ctx).paths
+    if section_text is None:
+        return state.handoff_context(paths, max(1, min(hours, 24 * 7)))
+    return state.write_section(paths, section_text)
+
+
+@mcp.prompt(name="handoff")
+def handoff_prompt(ctx: Context) -> str:
+    """Koniec dnia: podsumuj moją pracę z ostatnich 24 h w STATE.md i przygotuj briefing dla wspólnika."""
+    return prompts.handoff()
 
 
 @mcp.prompt()

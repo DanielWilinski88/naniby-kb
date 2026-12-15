@@ -1,7 +1,9 @@
 """Cienka warstwa nad poleceniem git (bez zależności od bibliotek)."""
 from __future__ import annotations
 
+import os
 import subprocess
+import tempfile
 from pathlib import Path
 
 
@@ -76,3 +78,22 @@ def show_files(repo: Path, ref: str, paths: list[str]) -> dict[str, str | None]:
         result[p] = out[pos : pos + size].decode("utf-8", "replace")
         pos += size + 1
     return result
+
+
+def commit_file_on(repo: Path, parent: str, rel: str, content: str, message: str) -> str:
+    """Nowy commit = parent + jeden plik, bez kopii roboczej i bez głównego indeksu gita.
+
+    Tymczasowy indeks (GIT_INDEX_FILE) + commit-tree: otwarte pliki użytkownika,
+    jego niezapisane zmiany i bieżąca gałąź zostają nietknięte.
+    """
+    fd, tmp_index = tempfile.mkstemp(prefix="naniby-kb-index-")
+    os.close(fd)
+    env = dict(os.environ, GIT_INDEX_FILE=tmp_index)
+    try:
+        git(repo, "read-tree", parent, env=env)
+        blob = git(repo, "hash-object", "-w", "--stdin", "--path", rel, input_text=content).strip()
+        git(repo, "update-index", "--add", "--cacheinfo", f"100644,{blob},{rel}", env=env)
+        tree = git(repo, "write-tree", env=env).strip()
+        return git(repo, "commit-tree", tree, "-p", parent, "-m", message).strip()
+    finally:
+        Path(tmp_index).unlink(missing_ok=True)

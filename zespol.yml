@@ -1,0 +1,8 @@
+# Kto jest kim w STATE.md: sekcja „## W trakcie - <sekcja>”.
+# Dopasowanie po git user.name albo user.email (GitHub Desktop: File → Options → Git).
+# Osoba bez dopasowania trafia do sekcji z pustą listą `git`.
+czlonkowie:
+  - sekcja: "Daniel"
+    git: ["Daniel", "DanielWilinski88"]
+  - sekcja: "Wspólnik"
+    git: []

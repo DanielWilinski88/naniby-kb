@@ -67,6 +67,9 @@ def kb(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
         cfg = cfg.replace("hf:Qwen/Qwen3-Embedding-0.6B-GGUF/Qwen3-Embedding-0.6B-Q8_0.gguf", TEST_MODEL)
     (repo / ".qmd" / "index.yml").write_text(cfg, encoding="utf-8")
     shutil.copyfile(ROOT / ".qmd" / "kod.yml", repo / ".qmd" / "kod.yml")
+    for f in ("STATE.md", "zespol.yml"):
+        if (ROOT / f).is_file():
+            shutil.copyfile(ROOT / f, repo / f)
     (repo / ".gitignore").write_text(".qmd/*\n!.qmd/index.yml\n", encoding="utf-8")
     run_git(repo, "add", ".")
     run_git(repo, "commit", "-q", "-m", "init", date="2026-11-01T10:00:00")
