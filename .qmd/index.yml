@@ -28,3 +28,8 @@ collections:
     includeByDefault: false
     context:
       "/": "Dokumenty nieaktualne (superseded, archive). Tylko na wyraźne żądanie."
+  metrics:
+    path: ./metrics
+    includeByDefault: false
+    context:
+      "/": "Dzienne zanonimizowane agregaty z produkcji (aktywność, lejek, błędy, zasoby). Twarde liczby."

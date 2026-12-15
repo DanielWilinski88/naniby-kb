@@ -18,7 +18,7 @@ from mcp.server.mcpserver import Context, MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
 from . import changes, code_docs, devcontext, history, prompts, reindex, state
-from .config import DEFAULT_COLLECTIONS, SEARCH_COLLECTIONS, Paths, load_paths
+from .config import DEFAULT_COLLECTIONS, FEEDBACK, METRICS, SEARCH_COLLECTIONS, Paths, load_paths
 from .gitutil import GitError, user_identity
 from .proposals import ProposalError
 from .proposals import propose_note as _propose_note
@@ -37,7 +37,9 @@ robocze/ (draft, unreviewed: oznaczaj jako niezatwierdzone) > archiwum/ (tylko h
 - get_current_focus: wywołaj na starcie rozmowy o pracy nad Naniby (STATE.md + dokumenty do przeglądu).
 - handoff: podsumowanie dnia do STATE.md (tylko własna sekcja autora).
 - prepare_dev_context: brief implementacyjny (kanon + repo kodu + archiwum + pliki) przed kodowaniem funkcji.
-Prompty: log_decision, check_code_impact, handoff."""
+- kolekcja "metrics" w search: zanonimizowane agregaty z produkcji (tylko na żądanie).
+Prompty: log_decision, check_code_impact, handoff, audit_architecture_and_cost, audit_security_and_privacy,
+challenge_product_hypothesis."""
 
 
 @dataclass
@@ -254,6 +256,27 @@ def handoff(ctx: Context, section_text: str | None = None, hours: int = 24) -> d
 def handoff_prompt(ctx: Context) -> str:
     """Koniec dnia: podsumuj moją pracę z ostatnich 24 h w STATE.md i przygotuj briefing dla wspólnika."""
     return prompts.handoff()
+
+
+@mcp.prompt()
+def audit_architecture_and_cost(ctx: Context, proposal: str = "") -> str:
+    """Persona architekta: koszt (limit 0 PLN), wydajność i zgodność z ADR-ami proponowanego rozwiązania."""
+    return prompts.audit_architecture_and_cost(proposal, _state(ctx).code is not None)
+
+
+@mcp.prompt()
+def audit_security_and_privacy(ctx: Context, spec: str = "") -> str:
+    """Persona recenzenta bezpieczeństwa: PII, RODO, autoryzacja, treści AI dla dzieci, reguły sensitive."""
+    return prompts.audit_security_and_privacy(spec, _state(ctx).code is not None)
+
+
+@mcp.prompt()
+def challenge_product_hypothesis(ctx: Context, hypothesis: str = "") -> str:
+    """Adwokat diabła: archiwum + metryki + feedback przeciw nowej hipotezie produktowej."""
+    docs = _state(ctx).paths.docs
+    has_metrics = any(p.name != "README.md" for p in (docs / METRICS).glob("*.md"))
+    has_feedback = (docs / FEEDBACK).is_dir()
+    return prompts.challenge_product_hypothesis(hypothesis, has_metrics, has_feedback)
 
 
 @mcp.prompt()

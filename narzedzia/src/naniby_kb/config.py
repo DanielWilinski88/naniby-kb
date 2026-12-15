@@ -18,7 +18,10 @@ STATE_FILE = "STATE.md"
 TEAM_FILE = "zespol.yml"
 DEFAULT_COLLECTIONS = (STAN, KANON, ROBOCZE)
 ALL_COLLECTIONS = (KANON, ROBOCZE, ARCHIWUM)  # katalogi z dokumentami (walidacja, kaskada)
-SEARCH_COLLECTIONS = (STAN, KANON, ROBOCZE, ARCHIWUM)
+METRICS = "metrics"  # BRD v0.4 FR-08.1, tylko do odczytu
+FEEDBACK = "feedback"  # BRD v0.3 FR-02.6 (etap 3.4, po starcie produkcji)
+PII_DIRS = (METRICS, FEEDBACK)
+SEARCH_COLLECTIONS = (STAN, KANON, ROBOCZE, ARCHIWUM, METRICS)
 
 MAIN_BRANCH = "main"
 REMOTE = "origin"

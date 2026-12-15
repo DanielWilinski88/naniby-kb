@@ -10,6 +10,7 @@ Wspólna baza wiedzy Naniby: dokumenty w Markdown, z których korzystają ludzie
 | [`kanon/`](kanon/) | dokumenty zatwierdzone przez człowieka | `canonical` |
 | [`robocze/`](robocze/) | szkice, nowe notatki, destylaty z rozmów z AI | `draft`, `unreviewed` |
 | [`archiwum/`](archiwum/) | rzeczy nieaktualne, domyślnie poza wyszukiwaniem | `superseded`, `archive` |
+| [`metrics/`](metrics/) | dzienne zanonimizowane metryki z produkcji (tworzy eksporter, nie ręcznie) | `canonical` |
 | [`szablony/`](szablony/) | szablon nowego dokumentu (`obsidian/` dla Obsidiana) | — |
 | [`narzedzia/`](narzedzia/) | serwer MCP, doctor, indeksowanie (BRD v0.3/v0.4) | — |
 | [`skroty/`](skroty/) | pliki do dwukliku: instalacja, doctor, indeks | — |

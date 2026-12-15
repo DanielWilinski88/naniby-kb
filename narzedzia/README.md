@@ -12,7 +12,7 @@ Implementacja BRD [v0.3](../robocze/brd/brd-v0-3.md) i [v0.4](../robocze/brd/brd
 | 3.4 | kolekcje zewnętrzne (`feedback/`, `competitors/`) | pominięty do startu produkcji |
 | 4.1 | `STATE.md`, `handoff`, `get_current_focus` | ✅ |
 | 4.2 | `code_refs`, `prepare_dev_context`, wykrywanie dryfu | ✅ |
-| 4.3 | persony audytorskie, `metrics/` z walidacją PII | — |
+| 4.3 | persony audytorskie, `metrics/` z walidacją PII (eksport z bazy po starcie produkcji) | ✅ szkielet |
 
 ## Architektura
 
@@ -51,6 +51,9 @@ Prompty MCP (w Claude Desktop: ikona „+” → prompty serwera naniby-kb; w Cl
 |--------|----------|
 | `log_decision(topic?)` | po rozmowie: wyciąga decyzje, sprawdza konflikty w kanonie i archiwum, formatuje notatkę (maks. 1 strona) i po akceptacji woła `propose_note` |
 | `handoff` | koniec dnia: zbiera commity, pisze sekcję (zrobione / w toku / następne), po akceptacji zapisuje i daje briefing dla wspólnika |
+| `audit_architecture_and_cost(proposal?)` | pragmatyczny architekt: koszt przy limicie 0 PLN (darmowe limity, 100 i 10 000 rodzin), wydajność, zgodność z ADR-ami; werdykt |
+| `audit_security_and_privacy(spec?)` | recenzent bezpieczeństwa: dane osobowe i RODO, autoryzacja rodzic/dziecko, treści AI dla dzieci, reguły `sensitive` i PII |
+| `challenge_product_hypothesis(hypothesis?)` | adwokat diabła: archiwum + kanon + `metrics/` (+ `feedback/`, gdy powstanie) przeciw hipotezie; najtańszy test |
 | `check_code_impact(change?)` | szuka w dokumentacji repo kodu (kolekcja `kod`) modułów, API, tabel i ADR-ów do aktualizacji po zmianie specyfikacji |
 
 ### propose_note i bezpieczeństwo zapisu (NFR-07)
@@ -73,6 +76,13 @@ Prompty MCP (w Claude Desktop: ikona „+” → prompty serwera naniby-kb; w Cl
 - **Dryf** (`naniby-kb-drift`): commit w yoomi dotykający ścieżki z `code_refs`, nowszy niż `updated` dokumentu, daje `needs_review: true`. Po przeglądzie ustaw `needs_review: false` i podbij `updated`; alarm nie wróci. Nic nie jest zapisywane poza samymi dokumentami.
 - Workflow [`code-drift.yml`](../.github/workflows/code-drift.yml) w tym repo działa codziennie o 5:15 UTC i na żądanie. Czyta yoomi (bez zmian w repo kodu, NFR-09) i commituje flagi na `main`. **Wymaga sekretu `YOOMI_READ_TOKEN`**: GitHub → Settings → Developer settings → Fine-grained tokens, dostęp tylko do `yoomi`, uprawnienie *Contents: Read-only*. Potem w `naniby-kb`: Settings → Secrets and variables → Actions → `YOOMI_READ_TOKEN`. Bez sekretu workflow tylko zostawia notkę.
 - Lokalnie: `uv run --project narzedzia naniby-kb-drift --code ~/code/yoomi [--apply]`.
+
+### Metryki z produkcji (BRD v0.4, FR-08) i PII
+
+- [`metrics/`](../metrics/) to kolekcja qmd `metrics`, poza domyślnym wyszukiwaniem (`search` z `collections: ["metrics"]`).
+- `naniby-kb-metrics --z-pliku agregaty.json [--data RRRR-MM-DD]` zapisuje `metrics/RRRR-MM-DD-summary.md`. Przyjmuje wyłącznie liczby, ukrywa komórki z mniej niż 5 osobami i przed zapisem skanuje PII; przy trafieniu nic nie zapisuje.
+- `naniby-kb-pii` i workflow `pii-check.yml` dają czerwony check, gdy w `metrics/` albo `feedback/` jest e-mail, IP, UUID, numer telefonu, `user_id`, JWT, klucz API lub długi sekret. Raport nie powtarza znalezionej wartości.
+- Szkielet: źródłem jest plik JSON z agregatami. Zapytanie do bazy PRD i harmonogram (cron) dodamy po starcie produkcji, bo wymagają decyzji o dostępie do bazy produkcyjnej. `analyze_product_signal` (FR-08.3, priorytet C) czeka na dane.
 
 ### Kolekcja `kod` (dokumentacja repo kodu)
 
