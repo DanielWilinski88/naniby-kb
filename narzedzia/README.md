@@ -11,7 +11,7 @@ Implementacja BRD [v0.3](../robocze/brd/brd-v0-3.md) i [v0.4](../robocze/brd/brd
 | 3.3 | `depends_on` / `needs_review`, kaskada w CI, linter sprzeczności | ✅ |
 | 3.4 | kolekcje zewnętrzne (`feedback/`, `competitors/`) | pominięty do startu produkcji |
 | 4.1 | `STATE.md`, `handoff`, `get_current_focus` | ✅ |
-| 4.2 | `code_refs`, `prepare_dev_context`, wykrywanie dryfu | — |
+| 4.2 | `code_refs`, `prepare_dev_context`, wykrywanie dryfu | ✅ |
 | 4.3 | persony audytorskie, `metrics/` z walidacją PII | — |
 
 ## Architektura
@@ -40,6 +40,7 @@ naniby-kb-mcp  (src/naniby_kb/server.py, mcp 2.x MCPServer = dawny FastMCP)
 | `get_document(path)` | pełna treść pliku `.md` z repo |
 | `whats_new(since_date? \| last_days?, include_mine?)` | commity drugiego założyciela (domyślnie 7 dni) z `origin/main` po `git fetch`, z listą dokumentów, ich statusem i podpowiedzią, czy trzeba zrobić *Pull* |
 | `check_historical_context(idea, keywords?, limit?)` | tylko `archiwum/` i dokumenty `superseded`/`archive`; zwraca powód z pola `reason` albo `superseded_by` |
+| `prepare_dev_context(feature_topic, keywords?)` | Implementation Brief dla agenta kodującego: najtrafniejsze sekcje z kanonu, ADR-y i specyfikacje repo kodu, ostrzeżenia z archiwum, pliki kodu (`code_refs` i ścieżki z ADR-ów); maks. ok. 4000 tokenów |
 | `get_current_focus()` | na start rozmowy: `STATE.md` z GitHuba (po `fetch`, nawet bez *Pull*) i lista dokumentów z `needs_review: true` |
 | `handoff(section_text?, hours?)` | bez tekstu: moje commity z 24 h (repo wiedzy i kodu) i obecna sekcja; z tekstem: zapis mojej sekcji „W trakcie - …” w `STATE.md` |
 | `propose_note(path, content, topic, description, branch?)` | zapis propozycji na gałęzi `ai/proposal-<temat>-<data>` i push; zwraca link do utworzenia PR oraz tytuł i opis PR |
@@ -65,6 +66,13 @@ Prompty MCP (w Claude Desktop: ikona „+” → prompty serwera naniby-kb; w Cl
 - [`STATE.md`](../STATE.md) w katalogu głównym ma stałe sekcje: `## Aktualny Cel`, `## W trakcie - Daniel`, `## W trakcie - Wspólnik`, `## Blokery i Decyzje`. Jest osobną kolekcją `stan`, przeszukiwaną domyślnie.
 - Kto jest kim: [`zespol.yml`](../zespol.yml) (dopasowanie po `git user.name`/`user.email`; osoba bez dopasowania dostaje sekcję z pustą listą).
 - `handoff` zmienia wyłącznie sekcję autora i pole `updated`. Zapis to commit samego `STATE.md` prosto na `main` (BRD v0.4 to dopuszcza; to jedyny wyjątek od zasady „AI tylko na gałęziach `ai/*`”). Commit powstaje na świeżym `origin/main` i jest ponawiany, gdy wspólnik wypchnął coś w międzyczasie, co odpowiada `pull --rebase` z tabeli ryzyk. Kopia robocza zostaje nietknięta; lokalny `main` przesuwa się tylko, gdy był aktualny, a `STATE.md` nie ma lokalnych zmian.
+
+### Most specyfikacja ↔ kod (BRD v0.4, FR-06)
+
+- Pole `code_refs: [apps/api/src/billing.ts, …]` w nagłówku dokumentu kanonu: ścieżki względem katalogu głównego yoomi. Walidacja sprawdza format, `doctor` sprawdza, czy pliki istnieją w `CODE_REPO_PATH`.
+- **Dryf** (`naniby-kb-drift`): commit w yoomi dotykający ścieżki z `code_refs`, nowszy niż `updated` dokumentu, daje `needs_review: true`. Po przeglądzie ustaw `needs_review: false` i podbij `updated`; alarm nie wróci. Nic nie jest zapisywane poza samymi dokumentami.
+- Workflow [`code-drift.yml`](../.github/workflows/code-drift.yml) w tym repo działa codziennie o 5:15 UTC i na żądanie. Czyta yoomi (bez zmian w repo kodu, NFR-09) i commituje flagi na `main`. **Wymaga sekretu `YOOMI_READ_TOKEN`**: GitHub → Settings → Developer settings → Fine-grained tokens, dostęp tylko do `yoomi`, uprawnienie *Contents: Read-only*. Potem w `naniby-kb`: Settings → Secrets and variables → Actions → `YOOMI_READ_TOKEN`. Bez sekretu workflow tylko zostawia notkę.
+- Lokalnie: `uv run --project narzedzia naniby-kb-drift --code ~/code/yoomi [--apply]`.
 
 ### Kolekcja `kod` (dokumentacja repo kodu)
 

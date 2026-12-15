@@ -82,6 +82,12 @@ def _check_graph_fields(doc: Document, err) -> None:
             err("`depends_on` musi być listą id dokumentów, np. [cennik, architektura-auth]")
         elif doc.meta.get("id") and str(doc.meta["id"]) in deps:
             err("dokument nie może zależeć sam od siebie")
+    refs = m.get("code_refs")
+    if refs not in (None, "", []):
+        if not isinstance(refs, list) or not all(isinstance(r, str) and r for r in refs):
+            err("`code_refs` musi być listą ścieżek w repo kodu, np. [apps/api/src/routes/billing.ts]")
+        elif any(r.startswith(("/", "\\")) or ".." in r.replace("\\", "/").split("/") for r in refs):
+            err("`code_refs`: ścieżki względem katalogu głównego repo kodu, bez / na początku i bez ..")
     for key in ("needs_review", "sensitive"):
         if key in m and m[key] not in (None, "") and not isinstance(m[key], bool):
             err(f"`{key}` musi być true albo false, jest {m[key]!r}")

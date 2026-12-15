@@ -142,6 +142,27 @@ def check_index(r: Report, p: Paths) -> None:
         r.add(WARN, "Indeks repo kodu", f"nieaktualny (yoomi na {(st['code_head'] or '')[:9]})", "Serwer MCP odświeży go sam; bez serwera: skroty/indeks.")
     else:
         r.add(OK, "Indeks repo kodu", f"odpowiada {(st['code_head'] or '')[:9]} w {p.code}")
+    if p.code is not None and p.code.is_dir():
+        check_code_refs(r, p)
+
+
+def check_code_refs(r: Report, p: Paths) -> None:
+    """Ryzyko v0.4: po refaktoryzacji ścieżki w code_refs przestają istnieć."""
+    try:
+        from .config import ALL_COLLECTIONS
+        from .drift import missing_refs
+        from .frontmatter import iter_documents
+    except ImportError:  # brak PyYAML: doctor uruchomiony bez zależności
+        return
+    docs = list(iter_documents(p.docs, ALL_COLLECTIONS))
+    total = sum(len(d.meta.get("code_refs") or []) for d in docs if isinstance(d.meta.get("code_refs"), list))
+    missing = missing_refs(docs, p.code)
+    if missing:
+        shown = "; ".join(f"{doc} → {ref}" for doc, ref in missing[:5])
+        r.add(WARN, "code_refs", f"{len(missing)} z {total} ścieżek nie istnieje w repo kodu: {shown}",
+              "Popraw code_refs w tych dokumentach (np. przez propose_note) albo zaktualizuj klon yoomi (Pull).")
+    else:
+        r.add(OK, "code_refs", f"wszystkie {total} ścieżek istnieje w repo kodu")
 
 
 _QMD_DOCTOR_KEYS = {"model cache": "Modele GGUF", "embedding freshness": "Wektory (embeddingi)"}

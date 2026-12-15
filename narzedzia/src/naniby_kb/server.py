@@ -17,7 +17,7 @@ import anyio
 from mcp.server.mcpserver import Context, MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
-from . import changes, code_docs, history, prompts, reindex, state
+from . import changes, code_docs, devcontext, history, prompts, reindex, state
 from .config import DEFAULT_COLLECTIONS, SEARCH_COLLECTIONS, Paths, load_paths
 from .gitutil import GitError, user_identity
 from .proposals import ProposalError
@@ -36,6 +36,7 @@ robocze/ (draft, unreviewed: oznaczaj jako niezatwierdzone) > archiwum/ (tylko h
 - kolekcja "kod" w search: dokumentacja techniczna repo kodu (yoomi), jeśli skonfigurowana.
 - get_current_focus: wywołaj na starcie rozmowy o pracy nad Naniby (STATE.md + dokumenty do przeglądu).
 - handoff: podsumowanie dnia do STATE.md (tylko własna sekcja autora).
+- prepare_dev_context: brief implementacyjny (kanon + repo kodu + archiwum + pliki) przed kodowaniem funkcji.
 Prompty: log_decision, check_code_impact, handoff."""
 
 
@@ -207,6 +208,20 @@ def propose_note(path: str, content: str, topic: str, description: str, ctx: Con
     """
     st = _state(ctx)
     return _propose_note(st.paths.docs, path=path, content=content, topic=topic, description=description, branch=branch).as_dict()
+
+
+@mcp.tool()
+@user_errors
+async def prepare_dev_context(feature_topic: str, ctx: Context, keywords: str | None = None) -> dict[str, Any]:
+    """Implementation Brief dla agenta kodującego (Claude Code / Cursor) przed implementacją funkcji.
+
+    Łączy: wymagania z kanonu (najtrafniejsze sekcje), ADR-y i specyfikacje z repo kodu,
+    ostrzeżenia z archiwum i listę plików kodu (code_refs + pliki wspomniane w ADR-ach).
+    Maks. ok. 4000 tokenów. Przekaż pole `brief` agentowi jako kontekst zadania.
+    keywords: opcjonalne słowa kluczowe (także angielskie nazwy z kodu).
+    """
+    st = _state(ctx)
+    return await devcontext.prepare_dev_context(st.paths, st.qmd, st.code, feature_topic, keywords)
 
 
 @mcp.tool()
