@@ -1,0 +1,11 @@
+# Dokumentacja techniczna z repozytorium kodu (yoomi), indeksowana jako kolekcja "kod" (FR-02.3).
+# Ścieżki względem CODE_REPO_PATH (lokalny klon yoomi). Indeks jest osobny (qmd --index naniby-kod),
+# bo qmd nie pozwala kolekcjom z wersjonowanej konfiguracji wychodzić poza repo.
+# Katalogi z kropką (.ai) muszą być osobną kolekcją: wzorce qmd pomijają ukryte katalogi.
+collections:
+  kod-ai:
+    path: .ai
+    pattern: "*.md,decisions/**/*.md"
+  kod-docs:
+    path: docs
+    pattern: "api/**/*.md,specs/**/*.md,product/**/*.md,flows/**/*.md,security/**/*.md,superpowers/specs/**/*.md"

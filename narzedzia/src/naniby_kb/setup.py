@@ -4,7 +4,9 @@ Bez komend w terminalu dla wspólnika (NFR-08). Bezpieczne do ponownego uruchomi
 """
 from __future__ import annotations
 
+import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -15,14 +17,16 @@ from .config import load_paths
 from .doctor import QMD_VERSION, SERVER_NAME, claude_desktop_config
 
 
-def server_entry(docs: Path) -> dict:
+def server_entry(docs: Path, code: Path | None = None) -> dict:
     uv = shutil.which("uv") or "uv"
     # Pełna ścieżka do uv: Claude Desktop na macOS startuje z okrojonym PATH.
-    return {"command": uv, "args": ["run", "--project", str(docs / "narzedzia"), "naniby-kb-mcp"],
-            "env": {"DOCS_REPO_PATH": str(docs)}}
+    env = {"DOCS_REPO_PATH": str(docs)}
+    if code is not None:
+        env["CODE_REPO_PATH"] = str(code)
+    return {"command": uv, "args": ["run", "--project", str(docs / "narzedzia"), "naniby-kb-mcp"], "env": env}
 
 
-def register_claude_desktop(cfg: Path, docs: Path) -> str:
+def register_claude_desktop(cfg: Path, docs: Path, code: Path | None = None) -> str:
     data: dict = {}
     if cfg.is_file():
         data = json.loads(cfg.read_text(encoding="utf-8") or "{}")
@@ -30,7 +34,7 @@ def register_claude_desktop(cfg: Path, docs: Path) -> str:
         shutil.copyfile(cfg, backup)
     servers = data.setdefault("mcpServers", {})
     old = servers.get(SERVER_NAME, {})
-    entry = server_entry(docs)
+    entry = server_entry(docs, code)
     entry["env"] = {**old.get("env", {}), **entry["env"]}  # zachowaj np. CODE_REPO_PATH
     servers[SERVER_NAME] = entry
     cfg.parent.mkdir(parents=True, exist_ok=True)
@@ -49,14 +53,19 @@ def ensure_qmd() -> None:
     subprocess.run([npm, "install", "-g", f"@tobilu/qmd@{QMD_VERSION}"], check=True)
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Instalacja narzędzi bazy wiedzy na tym komputerze.")
+    ap.add_argument("--kod", type=Path, help="ścieżka do lokalnego klonu repo kodu (yoomi), włącza kolekcję kod")
+    a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+    if a.kod:
+        os.environ["CODE_REPO_PATH"] = str(a.kod.expanduser().resolve())
     paths = load_paths()
     ensure_qmd()
     cfg = claude_desktop_config()
     if cfg is not None:
-        print(f"[OK] Claude Desktop: {register_claude_desktop(cfg, paths.docs)} serwer {SERVER_NAME} ({cfg})")
+        print(f"[OK] Claude Desktop: {register_claude_desktop(cfg, paths.docs, paths.code)} serwer {SERVER_NAME} ({cfg})")
         print("     Zamknij całkowicie Claude Desktop i otwórz ponownie, żeby załadować serwer.")
     print("Buduję indeks wyszukiwania. Pierwszy raz na laptopie bez GPU może to trwać kilka godzin;")
     print("możesz zostawić okno otwarte. Przerwane indeksowanie wznowi się przy kolejnym uruchomieniu.")

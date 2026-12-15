@@ -133,6 +133,15 @@ def check_index(r: Report, p: Paths) -> None:
               "Serwer MCP odświeży indeks sam w ciągu minuty; bez serwera uruchom skroty/indeks.")
     else:
         r.add(OK, "Indeks a commit", f"indeks odpowiada {head} ({stamp.get('at')})")
+    if p.code is None:
+        r.add(INFO, "Repo kodu", "nie skonfigurowane (CODE_REPO_PATH); kolekcja kod wyłączona",
+              "Opcjonalnie: skroty/instaluj z parametrem --kod <ścieżka do klonu yoomi>.")
+    elif not p.code.is_dir():
+        r.add(ERR, "Repo kodu", f"CODE_REPO_PATH nie istnieje: {p.code}", "Popraw ścieżkę w konfiguracji Claude Desktop albo sklonuj yoomi.")
+    elif st["code_stale"]:
+        r.add(WARN, "Indeks repo kodu", f"nieaktualny (yoomi na {(st['code_head'] or '')[:9]})", "Serwer MCP odświeży go sam; bez serwera: skroty/indeks.")
+    else:
+        r.add(OK, "Indeks repo kodu", f"odpowiada {(st['code_head'] or '')[:9]} w {p.code}")
 
 
 _QMD_DOCTOR_KEYS = {"model cache": "Modele GGUF", "embedding freshness": "Wektory (embeddingi)"}

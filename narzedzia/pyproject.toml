@@ -13,6 +13,7 @@ naniby-kb-mcp = "naniby_kb.server:main"
 naniby-kb-doctor = "naniby_kb.doctor:main"
 naniby-kb-reindex = "naniby_kb.reindex:main"
 naniby-kb-setup = "naniby_kb.setup:main"
+naniby-kb-validate = "naniby_kb.validate:main"
 
 [dependency-groups]
 dev = ["pytest>=8"]

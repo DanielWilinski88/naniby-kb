@@ -7,7 +7,7 @@ Implementacja BRD [v0.3](../robocze/brd/brd-v0-3.md) i [v0.4](../robocze/brd/brd
 | Etap | Co | Stan |
 |------|----|------|
 | 3.1 | `doctor`, `whats_new`, `check_historical_context`, Obsidian | ✅ |
-| 3.2 | `propose_note`, prompty `log_decision`, `check_code_impact` | — |
+| 3.2 | `propose_note`, prompty `log_decision`, `check_code_impact`, kolekcja `kod` | ✅ |
 | 3.3 | `depends_on` / `needs_review`, kaskada w CI, linter sprzeczności | — |
 | 3.4 | kolekcje zewnętrzne (`feedback/`, `competitors/`) | pominięty do startu produkcji |
 | 4.1 | `STATE.md`, `handoff`, `get_current_focus` | — |
@@ -40,6 +40,26 @@ naniby-kb-mcp  (src/naniby_kb/server.py, mcp 2.x MCPServer = dawny FastMCP)
 | `get_document(path)` | pełna treść pliku `.md` z repo |
 | `whats_new(since_date? \| last_days?, include_mine?)` | commity drugiego założyciela (domyślnie 7 dni) z `origin/main` po `git fetch`, z listą dokumentów, ich statusem i podpowiedzią, czy trzeba zrobić *Pull* |
 | `check_historical_context(idea, keywords?, limit?)` | tylko `archiwum/` i dokumenty `superseded`/`archive`; zwraca powód z pola `reason` albo `superseded_by` |
+| `propose_note(path, content, topic, description, branch?)` | zapis propozycji na gałęzi `ai/proposal-<temat>-<data>` i push; zwraca link do utworzenia PR oraz tytuł i opis PR |
+
+Prompty MCP (w Claude Desktop: ikona „+” → prompty serwera naniby-kb; w Claude Code: `/mcp__naniby-kb__log_decision`):
+
+| Prompt | Do czego |
+|--------|----------|
+| `log_decision(topic?)` | po rozmowie: wyciąga decyzje, sprawdza konflikty w kanonie i archiwum, formatuje notatkę (maks. 1 strona) i po akceptacji woła `propose_note` |
+| `check_code_impact(change?)` | szuka w dokumentacji repo kodu (kolekcja `kod`) modułów, API, tabel i ADR-ów do aktualizacji po zmianie specyfikacji |
+
+### propose_note i bezpieczeństwo zapisu (NFR-07)
+
+- Commit powstaje bez dotykania kopii roboczej i bieżącej gałęzi (tymczasowy indeks gita + `commit-tree`), więc otwarte pliki i niezapisane zmiany zostają jak były.
+- Gałąź zawsze `ai/...`; narzędzie odmawia innej. Nowe dokumenty tylko w `robocze/` ze statusem `draft`/`unreviewed`. Zmiana dokumentu z `kanon/` jest dozwolona tylko jako propozycja na gałęzi.
+- Nagłówek przechodzi walidację (`schema.py`: wymagane pola, statusy zgodne z katalogiem, daty, unikalne `id`, `superseded_by`); blok `qmd.metadata` uzupełnia się sam.
+- Gdy push się nie uda (np. brak dostępu gita do GitHuba na Windowsie), gałąź zostaje lokalnie: GitHub Desktop → *Current branch* → gałąź `ai/...` → *Publish branch*.
+- Uwaga: na prywatnym repo w darmowym planie GitHuba nie da się włączyć ochrony gałęzi `main`, więc NFR-07 pilnuje narzędzie, a nie GitHub.
+
+### Kolekcja `kod` (dokumentacja repo kodu)
+
+Po ustawieniu `CODE_REPO_PATH` (lokalny klon yoomi) serwer indeksuje dokumentację techniczną według [`.qmd/kod.yml`](../.qmd/kod.yml): `.ai/*.md`, `.ai/decisions/` (ADR-y) i wybrane katalogi `docs/` (ok. 1100 plików). To osobny, nazwany indeks qmd (`naniby-kod`, config w `~/.config/qmd/naniby-kod.yml`), bo qmd nie pozwala kolekcjom z wersjonowanej konfiguracji wychodzić poza repo. `search` z `collections: ["kod"]` i `get_document(path, repo="kod")`. Pierwsze indeksowanie na CPU potrwa kilka godzin.
 
 ## Instalacja
 
@@ -61,6 +81,8 @@ Ręcznie (terminal):
 npm install -g @tobilu/qmd@2.9.0
 uv run --project narzedzia naniby-kb-reindex     # indeks (pierwszy raz długo)
 uv run --project narzedzia naniby-kb-doctor      # raport [OK]/[WARN]/[ERR]
+uv run --project narzedzia naniby-kb-validate    # walidacja nagłówków YAML wszystkich dokumentów
+uv run --project narzedzia naniby-kb-setup --kod ~/code/yoomi   # instalacja z kolekcją kod
 uv run --project narzedzia naniby-kb-mcp         # serwer MCP (stdio), zwykle startuje go klient
 ```
 
@@ -84,6 +106,6 @@ Testy budują tymczasowe repo z historią dwóch autorów i zdalnym `origin`; te
 | Zmienna | Domyślnie | Znaczenie |
 |---------|-----------|-----------|
 | `DOCS_REPO_PATH` | katalog nad `narzedzia/` | repo wiedzy |
-| `CODE_REPO_PATH` | brak | lokalny klon repo kodu (yoomi), od etapu 3.2/4.2 |
+| `CODE_REPO_PATH` | brak | lokalny klon repo kodu (yoomi): kolekcja `kod` (instalacja: `naniby-kb-setup --kod <ścieżka>`) |
 | `NANIBY_KB_AUTO_REINDEX` | `1` | `0` wyłącza odświeżanie indeksu w tle |
 | `QMD_FORCE_CPU` | brak | `1` pomija wykrywanie GPU w qmd |
