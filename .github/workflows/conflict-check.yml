@@ -1,0 +1,28 @@
+# FR-05.5: linter sprzeczności w PR do kanon/. Tylko podpowiedź (zawsze zielony), komentarz w PR.
+# Całość liczona lokalnie na runnerze (TF-IDF + porównanie liczb); treść nie wychodzi do żadnego API.
+name: conflict-check
+on:
+  pull_request:
+    paths: ["kanon/**"]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  sprzecznosci:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+      - name: Analiza
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: uv run --project narzedzia naniby-kb-conflicts --base "$(git merge-base origin/$BASE_REF HEAD)" --markdown "$RUNNER_TEMP/sprzecznosci.md"
+      - name: Komentarz w PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: bash narzedzia/ci/pr-comment.sh "$PR" "naniby-kb:sprzecznosci" "$RUNNER_TEMP/sprzecznosci.md"

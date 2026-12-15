@@ -8,7 +8,7 @@ Implementacja BRD [v0.3](../robocze/brd/brd-v0-3.md) i [v0.4](../robocze/brd/brd
 |------|----|------|
 | 3.1 | `doctor`, `whats_new`, `check_historical_context`, Obsidian | ✅ |
 | 3.2 | `propose_note`, prompty `log_decision`, `check_code_impact`, kolekcja `kod` | ✅ |
-| 3.3 | `depends_on` / `needs_review`, kaskada w CI, linter sprzeczności | — |
+| 3.3 | `depends_on` / `needs_review`, kaskada w CI, linter sprzeczności | ✅ |
 | 3.4 | kolekcje zewnętrzne (`feedback/`, `competitors/`) | pominięty do startu produkcji |
 | 4.1 | `STATE.md`, `handoff`, `get_current_focus` | — |
 | 4.2 | `code_refs`, `prepare_dev_context`, wykrywanie dryfu | — |
@@ -60,6 +60,20 @@ Prompty MCP (w Claude Desktop: ikona „+” → prompty serwera naniby-kb; w Cl
 ### Kolekcja `kod` (dokumentacja repo kodu)
 
 Po ustawieniu `CODE_REPO_PATH` (lokalny klon yoomi) serwer indeksuje dokumentację techniczną według [`.qmd/kod.yml`](../.qmd/kod.yml): `.ai/*.md`, `.ai/decisions/` (ADR-y) i wybrane katalogi `docs/` (ok. 1100 plików). To osobny, nazwany indeks qmd (`naniby-kod`, config w `~/.config/qmd/naniby-kod.yml`), bo qmd nie pozwala kolekcjom z wersjonowanej konfiguracji wychodzić poza repo. `search` z `collections: ["kod"]` i `get_document(path, repo="kod")`. Pierwsze indeksowanie na CPU potrwa kilka godzin.
+
+## Higiena w CI (GitHub Actions)
+
+| Workflow | Kiedy | Co robi |
+|----------|-------|---------|
+| `validate-yaml.yml` | PR i push na `main` w `kanon/`, `robocze/`, `archiwum/` | `naniby-kb-validate`: czerwony check przy błędnym nagłówku (pola, statusy, `depends_on` do nieistniejących id, cykle jako ostrzeżenie) |
+| `dependency-cascade.yml` | jw. | efekt domina (FR-05.4): gdy dokument przechodzi na `superseded`/`archive`, opuszcza kanon albo zmienia się jego treść w `kanon/` (sama zmiana nagłówka się nie liczy), wszystkie dokumenty z jego id w `depends_on`, także pośrednio, dostają `needs_review: true`. W PR: commit na gałąź PR i komentarz z łańcuchem przyczyn; przy commicie prosto na `main` (GitHub Desktop): commit na `main` |
+| `conflict-check.yml` | PR zmieniający `kanon/` | linter sprzeczności (FR-05.5): top-5 podobnych dokumentów kanonu (TF-IDF, najpierw ta sama kategoria) i zdania o wspólnych słowach z różnymi liczbami (ceny, limity). Komentarz w PR, nigdy nie blokuje |
+
+Po commicie automatu w PR GitHub Desktop pokaże, że gałąź ma nowe zmiany: kliknij *Pull origin*. Flagę `needs_review` zdejmuje człowiek (`false`) po sprawdzeniu dokumentu.
+
+Linter działa w całości na runnerze GitHuba: treść dokumentów nie trafia do zewnętrznego API (np. Gemini). Ocenę modelem językowym można zrobić lokalnie przez Ollamę: `uv run --project narzedzia naniby-kb-conflicts --base origin/main --llm ollama`. Dokumenty z `sensitive: true` są wtedy pomijane. Lokalnie to samo co CI: `naniby-kb-cascade --base origin/main [--apply]`.
+
+Pola nagłówka dodane w 3.3: `depends_on: [id, …]`, `needs_review: true|false`, `sensitive: true|false` (szablony mają je od razu).
 
 ## Instalacja
 

@@ -1,0 +1,18 @@
+# FR-05 / BRD v0.3 sekcja 5: błędne nagłówki YAML dają czerwony check (blokuje merge, gdy ustawisz wymagane checki).
+name: validate-yaml
+on:
+  pull_request:
+    paths: ["kanon/**", "robocze/**", "archiwum/**", ".github/workflows/validate-yaml.yml"]
+  push:
+    branches: [main]
+    paths: ["kanon/**", "robocze/**", "archiwum/**"]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --project narzedzia naniby-kb-validate --github

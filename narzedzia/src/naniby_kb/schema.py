@@ -74,6 +74,19 @@ def _check_values(doc: Document, err) -> None:
         err(f"w katalogu {top}/ status musi być jednym z: {', '.join(allowed)} (jest {status!r})")
 
 
+def _check_graph_fields(doc: Document, err) -> None:
+    m = doc.meta
+    deps = m.get("depends_on")
+    if deps is not None and deps != "":
+        if not isinstance(deps, list) or not all(isinstance(d, str) and d for d in deps):
+            err("`depends_on` musi być listą id dokumentów, np. [cennik, architektura-auth]")
+        elif doc.meta.get("id") and str(doc.meta["id"]) in deps:
+            err("dokument nie może zależeć sam od siebie")
+    for key in ("needs_review", "sensitive"):
+        if key in m and m[key] not in (None, "") and not isinstance(m[key], bool):
+            err(f"`{key}` musi być true albo false, jest {m[key]!r}")
+
+
 def _check_qmd_block(doc: Document, err) -> None:
     qmd_meta = ((doc.meta.get("qmd") or {}).get("metadata") or {}) if isinstance(doc.meta.get("qmd"), dict) else {}
     for key in MIRRORED:
@@ -93,6 +106,7 @@ def validate_document(doc: Document) -> list[Issue]:
 
     _check_required(doc, err)
     _check_values(doc, err)
+    _check_graph_fields(doc, err)
     _check_qmd_block(doc, err)
     stem = doc.path.rsplit("/", 1)[-1].removesuffix(".md")
     if doc.meta.get("id") and str(doc.meta["id"]) != stem:
@@ -115,7 +129,51 @@ def validate_repo(docs: list[Document]) -> list[Issue]:
         ref = d.meta.get("superseded_by")
         if ref and str(ref) not in seen:
             issues.append(Issue(d.path, "warning", f"superseded_by wskazuje nieistniejący dokument {ref!r}"))
+        deps = d.meta.get("depends_on")
+        if isinstance(deps, list):
+            for dep in deps:
+                if isinstance(dep, str) and dep not in seen:
+                    issues.append(Issue(d.path, "error", f"depends_on wskazuje nieistniejący dokument {dep!r}"))
+    for cycle in find_cycles(docs):
+        issues.append(Issue(seen.get(cycle[0], cycle[0]), "warning", "cykl zależności: " + " → ".join(cycle + [cycle[0]])))
     return issues
+
+
+def dependency_graph(docs: list[Document]) -> dict[str, list[str]]:
+    """id -> lista id dokumentów, które od niego zależą (krawędzie odwrócone do kaskady)."""
+    dependents: dict[str, list[str]] = {}
+    for d in docs:
+        deps = d.meta.get("depends_on")
+        if isinstance(deps, list):
+            for dep in deps:
+                if isinstance(dep, str):
+                    dependents.setdefault(dep, []).append(d.id)
+    return dependents
+
+
+def find_cycles(docs: list[Document]) -> list[list[str]]:
+    deps = {d.id: [x for x in (d.meta.get("depends_on") or []) if isinstance(x, str)] for d in docs if isinstance(d.meta.get("depends_on") or [], list)}
+    cycles: list[list[str]] = []
+    state: dict[str, int] = {}
+    stack: list[str] = []
+
+    def visit(n: str) -> None:
+        state[n] = 1
+        stack.append(n)
+        for m in deps.get(n, []):
+            if state.get(m) == 1:
+                cyc = stack[stack.index(m):]
+                if sorted(cyc) not in [sorted(c) for c in cycles]:
+                    cycles.append(list(cyc))
+            elif m in deps and state.get(m) is None:
+                visit(m)
+        stack.pop()
+        state[n] = 2
+
+    for n in deps:
+        if state.get(n) is None:
+            visit(n)
+    return cycles
 
 
 def ensure_qmd_block(text: str) -> str:
