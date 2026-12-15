@@ -91,3 +91,64 @@ def handoff() -> str:
 4. Pokaż mi treść. Po akceptacji wywołaj `handoff` z section_text. Zmieni się tylko moja sekcja.
 5. Na koniec daj 3–5 zdań briefingu dla wspólnika (do wklejenia na czat), w tym blokery i decyzje czekające na niego.
 Jeśli pojawił się nowy bloker albo decyzja do podjęcia, powiedz, że trzeba go dopisać do sekcji „Blokery i Decyzje” (tę sekcję edytuje człowiek)."""
+
+
+NANIBY_CONSTRAINTS = """Kontekst Naniby.app (stałe ograniczenia):
+- Interaktywne historie współtworzone przez dziecko 4+; użytkownik płacący to rodzic. Dzieci nie mają kont.
+- Budżet: 0 PLN nowych kosztów stałych (infrastruktura, licencje, płatne API bez limitu darmowego).
+- Dane dzieci i rodziców: RODO, minimalizacja danych, brak PII w repo wiedzy, `sensitive: true` = nie wysyłać do zewnętrznych usług.
+- Ustalenia obowiązujące są w kanonie repo wiedzy; decyzje techniczne w ADR-ach repo kodu (kolekcja `kod`)."""
+
+
+def _tools_note(code_available: bool) -> str:
+    return "" if code_available else "\nKolekcja `kod` (ADR-y) nie jest skonfigurowana: zaznacz, że zgodności z ADR-ami nie sprawdzono."
+
+
+def audit_architecture_and_cost(proposal: str, code_available: bool) -> str:
+    return f"""Wciel się w pragmatycznego architekta Naniby.app i zaudytuj propozycję.
+Propozycja: {proposal or "(z bieżącej rozmowy)"}
+
+{NANIBY_CONSTRAINTS}{_tools_note(code_available)}
+
+Kroki:
+1. Wywołaj `search` z collections ["kod"] (ADR-y: infrastruktura, baza, kolejki, AI) i ["kanon"] dla tematu propozycji. Wywołaj `check_historical_context`: czy podobne rozwiązanie już odrzucono.
+2. Koszt: wypisz każdy element, który może kosztować (hosting, baza, API modeli, storage, e-mail, monitoring). Dla każdego podaj darmowy limit, przewidywane zużycie przy 100 i 10 000 rodzin oraz koszt po przekroczeniu. Ocena: mieści się w 0 PLN / ryzyko / nie mieści się.
+3. Wydajność: wąskie gardła, zachowanie na CPU bez GPU, czasy odpowiedzi dla dziecka (cierpliwość 4-latka).
+4. Zgodność z ADR-ami: dla każdego dotkniętego ADR podaj id i czy propozycja go łamie. Łamanie ADR wymaga nowego ADR i zgody obu założycieli.
+5. Werdykt: AKCEPTUJ / AKCEPTUJ Z ZMIANAMI / ODRZUĆ, z maks. 5 konkretnymi zmianami. Prostsza alternatywa w 0 PLN, jeśli istnieje.
+Bądź konkretny i sceptyczny; nie chwal bez powodu."""
+
+
+def audit_security_and_privacy(spec: str, code_available: bool) -> str:
+    return f"""Wciel się w recenzenta bezpieczeństwa i prywatności Naniby.app (produkt dla dzieci) i zaudytuj specyfikację lub plan.
+Przedmiot: {spec or "(z bieżącej rozmowy albo dokument wskazany przez użytkownika: pobierz go przez get_document)"}
+
+{NANIBY_CONSTRAINTS}{_tools_note(code_available)}
+
+Kroki:
+1. Pobierz dokument (`get_document`), jeśli wskazano plik. Sprawdź `search` w kanonie i w `kod` (ADR-y o autoryzacji, danych, logach).
+2. Dane: wypisz każde pole danych osobowych (rodzic, dziecko, głos/nagrania, treści historii, urządzenie, IP). Dla każdego: cel, podstawa prawna (RODO), retencja, kto ma dostęp, czy trafia do zewnętrznych usług (modele AI, analityka) i czy jest tam zanonimizowane.
+3. Autoryzacja: jak rodzic się uwierzytelnia, czy dziecko może zrobić coś bez rodzica (zakupy, udostępnianie, kontakt z obcymi), wycieki między kontami rodzin, IDOR, tokeny w URL-ach i logach.
+4. Treści AI dla dzieci: filtrowanie, prompt injection przez dane wejściowe dziecka, przechowywanie rozmów.
+5. Reguły projektu: dokumenty `sensitive: true` i zakaz PII w `metrics/` i `feedback/`. Czy plan ich przestrzega?
+6. Wynik: tabela | Ryzyko | Waga (krytyczne/wysokie/średnie/niskie) | Gdzie | Poprawka |, potem lista pytań do założycieli. Krytyczne zawsze na górze."""
+
+
+def challenge_product_hypothesis(hypothesis: str, has_metrics: bool, has_feedback: bool) -> str:
+    sources = []
+    sources.append("`search` z collections [\"metrics\"] (liczby z produkcji)" if has_metrics else "metryki: brak danych w metrics/ (produkcja jeszcze nie ruszyła), powiedz to wprost")
+    sources.append("feedback/ (zgłoszenia użytkowników)" if has_feedback else "feedback: kolekcja jeszcze nie istnieje (etap 3.4 po starcie produkcji)")
+    return f"""Zagraj adwokata diabła wobec hipotezy produktowej Naniby.app, zanim powstanie pierwsza linia kodu.
+Hipoteza: {hypothesis or "(z bieżącej rozmowy)"}
+
+{NANIBY_CONSTRAINTS}
+
+Źródła: `check_historical_context` (odrzucone pomysły), `search` w kanonie (obecne założenia), {"; ".join(sources)}.
+
+Kroki:
+1. Rozbij hipotezę na założenia (kto, jaki problem, jakie zachowanie, jaka miara sukcesu).
+2. Dla każdego założenia: co je potwierdza, a co mu przeczy w archiwum, kanonie i danych. Cytuj dokumenty (ścieżka) i liczby.
+3. Najmocniejszy kontrargument w 3 zdaniach i scenariusz, w którym funkcja szkodzi (dziecku, rodzicowi, kosztom, zaufaniu).
+4. Najtańszy test hipotezy (bez kodu albo z minimalnym kodem) i liczba, która ją obali.
+5. Werdykt: BUDUJ / NAJPIERW TEST / NIE BUDUJ, z uzasadnieniem.
+Nie łagodź wniosków; celem jest znaleźć słabe punkty."""

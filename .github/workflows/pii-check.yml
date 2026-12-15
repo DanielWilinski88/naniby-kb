@@ -1,0 +1,18 @@
+# BRD v0.4 NFR-03c: blokada danych osobowych i sekretów w metrics/ i feedback/ (czerwony check).
+name: pii-check
+on:
+  pull_request:
+    paths: ["metrics/**", "feedback/**", ".github/workflows/pii-check.yml"]
+  push:
+    branches: [main]
+    paths: ["metrics/**", "feedback/**"]
+permissions:
+  contents: read
+jobs:
+  pii:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --project narzedzia naniby-kb-pii --github
