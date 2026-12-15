@@ -75,3 +75,19 @@ Kroki:
 4. Odpowiedz tabelą: | Obszar / plik w yoomi | Co się zmienia | Pewność (wysoka/średnia/niska) | Uzasadnienie (cytat lub id dokumentu) |.
 5. Na końcu: ADR-y do aktualizacji lub nowy ADR, ryzyka migracji danych, pytania do założycieli.
 Nie zmieniaj kodu ani dokumentów; to tylko analiza."""
+
+
+def handoff() -> str:
+    return """Przygotuj przekazanie pałeczki (handoff) dla drugiego założyciela Naniby.
+
+1. Wywołaj narzędzie `handoff` bez section_text. Dostaniesz moje commity z 24 h (repo wiedzy i repo kodu) i obecną treść mojej sekcji w STATE.md.
+2. Uzupełnij to tym, co wiesz z tej rozmowy (rzeczy niezacommitowane, decyzje, plany).
+3. Napisz nową treść mojej sekcji jako krótką listę, maks. 12 punktów:
+   - **Zrobione:** …
+   - **W toku:** …
+   - **Następne:** …
+   - **Potrzebuję od wspólnika:** … (tylko jeśli coś jest)
+   Konkretnie, z nazwami plików, PR lub ekranów. Bez powtarzania commitów jeden do jednego.
+4. Pokaż mi treść. Po akceptacji wywołaj `handoff` z section_text. Zmieni się tylko moja sekcja.
+5. Na koniec daj 3–5 zdań briefingu dla wspólnika (do wklejenia na czat), w tym blokery i decyzje czekające na niego.
+Jeśli pojawił się nowy bloker albo decyzja do podjęcia, powiedz, że trzeba go dopisać do sekcji „Blokery i Decyzje” (tę sekcję edytuje człowiek)."""

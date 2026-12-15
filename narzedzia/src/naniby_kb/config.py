@@ -13,8 +13,12 @@ from pathlib import Path
 KANON = "kanon"
 ROBOCZE = "robocze"
 ARCHIWUM = "archiwum"
-DEFAULT_COLLECTIONS = (KANON, ROBOCZE)
-ALL_COLLECTIONS = (KANON, ROBOCZE, ARCHIWUM)
+STAN = "stan"  # kolekcja qmd z jednym plikiem STATE.md w katalogu głównym (BRD v0.4 FR-07.1)
+STATE_FILE = "STATE.md"
+TEAM_FILE = "zespol.yml"
+DEFAULT_COLLECTIONS = (STAN, KANON, ROBOCZE)
+ALL_COLLECTIONS = (KANON, ROBOCZE, ARCHIWUM)  # katalogi z dokumentami (walidacja, kaskada)
+SEARCH_COLLECTIONS = (STAN, KANON, ROBOCZE, ARCHIWUM)
 
 MAIN_BRANCH = "main"
 REMOTE = "origin"

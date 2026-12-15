@@ -7,9 +7,7 @@ które użytkownik ma właśnie otwarte, i bieżąca gałąź zostają nietknię
 from __future__ import annotations
 
 import datetime as dt
-import os
 import re
-import tempfile
 import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
@@ -17,7 +15,7 @@ from typing import Any
 
 from .config import ALL_COLLECTIONS, MAIN_BRANCH, REMOTE, ROBOCZE
 from .frontmatter import from_text, iter_documents
-from .gitutil import GitError, git, ref_exists, try_git, user_identity
+from .gitutil import GitError, commit_file_on, git, ref_exists, try_git, user_identity
 from .schema import ensure_qmd_block, validate_document
 
 BRANCH_PREFIX = "ai/"
@@ -79,21 +77,6 @@ def _unique_branch(repo: Path, base_name: str) -> str:
     return name
 
 
-def _commit_file(repo: Path, parent: str, rel: str, content: str, message: str) -> str:
-    """Nowy commit = parent + jeden plik, bez kopii roboczej i bez głównego indeksu."""
-    fd, tmp_index = tempfile.mkstemp(prefix="naniby-kb-index-")
-    os.close(fd)
-    env = dict(os.environ, GIT_INDEX_FILE=tmp_index)
-    try:
-        git(repo, "read-tree", parent, env=env)
-        blob = git(repo, "hash-object", "-w", "--stdin", "--path", rel, input_text=content).strip()
-        git(repo, "update-index", "--add", "--cacheinfo", f"100644,{blob},{rel}", env=env)
-        tree = git(repo, "write-tree", env=env).strip()
-        return git(repo, "commit-tree", tree, "-p", parent, "-m", message).strip()
-    finally:
-        Path(tmp_index).unlink(missing_ok=True)
-
-
 def _validate(repo: Path, rel: str, content: str, is_new: bool) -> tuple[str, list[str]]:
     content = ensure_qmd_block(content.replace("\r\n", "\n"))
     doc = from_text(rel, content)
@@ -141,7 +124,7 @@ def propose_note(
 
     name, _email = user_identity(repo)
     message = f"{'Propozycja' if is_new else 'Zmiana'}: {topic}\n\n{description.strip()}\n\nProposed-by: AI (naniby-kb propose_note) dla {name or 'użytkownika'}"
-    commit = _commit_file(repo, parent, rel, content, message)
+    commit = commit_file_on(repo, parent, rel, content, message)
     # update-ref z oczekiwaną starą wartością: nie nadpisze cudzej zmiany gałęzi
     old = parent if ref_exists(repo, f"refs/heads/{branch}") else ""
     git(repo, "update-ref", f"refs/heads/{branch}", commit, old)

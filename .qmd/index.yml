@@ -10,6 +10,11 @@ models:
   rerank: "hf:ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF/qwen3-reranker-0.6b-q8_0.gguf"
   generate: "hf:tobil/qmd-query-expansion-1.7B-gguf/qmd-query-expansion-1.7B-q4_k_m.gguf"
 collections:
+  stan:
+    path: .
+    pattern: "STATE.md"
+    context:
+      "/": "Bieżący stan prac: cel sprintu, zadania założycieli, blokery. Najświeższa informacja operacyjna."
   kanon:
     path: ./kanon
     context:

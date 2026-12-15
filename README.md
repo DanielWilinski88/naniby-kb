@@ -6,6 +6,7 @@ Wspólna baza wiedzy Naniby: dokumenty w Markdown, z których korzystają ludzie
 
 | Katalog | Co tam trafia | Status w front matter |
 |---------|---------------|-----------------------|
+| [`STATE.md`](STATE.md) | bieżący stan prac: cel, kto co robi, blokery (każdy edytuje swoją sekcję) | — |
 | [`kanon/`](kanon/) | dokumenty zatwierdzone przez człowieka | `canonical` |
 | [`robocze/`](robocze/) | szkice, nowe notatki, destylaty z rozmów z AI | `draft`, `unreviewed` |
 | [`archiwum/`](archiwum/) | rzeczy nieaktualne, domyślnie poza wyszukiwaniem | `superseded`, `archive` |

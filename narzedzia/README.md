@@ -10,7 +10,7 @@ Implementacja BRD [v0.3](../robocze/brd/brd-v0-3.md) i [v0.4](../robocze/brd/brd
 | 3.2 | `propose_note`, prompty `log_decision`, `check_code_impact`, kolekcja `kod` | ✅ |
 | 3.3 | `depends_on` / `needs_review`, kaskada w CI, linter sprzeczności | ✅ |
 | 3.4 | kolekcje zewnętrzne (`feedback/`, `competitors/`) | pominięty do startu produkcji |
-| 4.1 | `STATE.md`, `handoff`, `get_current_focus` | — |
+| 4.1 | `STATE.md`, `handoff`, `get_current_focus` | ✅ |
 | 4.2 | `code_refs`, `prepare_dev_context`, wykrywanie dryfu | — |
 | 4.3 | persony audytorskie, `metrics/` z walidacją PII | — |
 
@@ -40,6 +40,8 @@ naniby-kb-mcp  (src/naniby_kb/server.py, mcp 2.x MCPServer = dawny FastMCP)
 | `get_document(path)` | pełna treść pliku `.md` z repo |
 | `whats_new(since_date? \| last_days?, include_mine?)` | commity drugiego założyciela (domyślnie 7 dni) z `origin/main` po `git fetch`, z listą dokumentów, ich statusem i podpowiedzią, czy trzeba zrobić *Pull* |
 | `check_historical_context(idea, keywords?, limit?)` | tylko `archiwum/` i dokumenty `superseded`/`archive`; zwraca powód z pola `reason` albo `superseded_by` |
+| `get_current_focus()` | na start rozmowy: `STATE.md` z GitHuba (po `fetch`, nawet bez *Pull*) i lista dokumentów z `needs_review: true` |
+| `handoff(section_text?, hours?)` | bez tekstu: moje commity z 24 h (repo wiedzy i kodu) i obecna sekcja; z tekstem: zapis mojej sekcji „W trakcie - …” w `STATE.md` |
 | `propose_note(path, content, topic, description, branch?)` | zapis propozycji na gałęzi `ai/proposal-<temat>-<data>` i push; zwraca link do utworzenia PR oraz tytuł i opis PR |
 
 Prompty MCP (w Claude Desktop: ikona „+” → prompty serwera naniby-kb; w Claude Code: `/mcp__naniby-kb__log_decision`):
@@ -47,6 +49,7 @@ Prompty MCP (w Claude Desktop: ikona „+” → prompty serwera naniby-kb; w Cl
 | Prompt | Do czego |
 |--------|----------|
 | `log_decision(topic?)` | po rozmowie: wyciąga decyzje, sprawdza konflikty w kanonie i archiwum, formatuje notatkę (maks. 1 strona) i po akceptacji woła `propose_note` |
+| `handoff` | koniec dnia: zbiera commity, pisze sekcję (zrobione / w toku / następne), po akceptacji zapisuje i daje briefing dla wspólnika |
 | `check_code_impact(change?)` | szuka w dokumentacji repo kodu (kolekcja `kod`) modułów, API, tabel i ADR-ów do aktualizacji po zmianie specyfikacji |
 
 ### propose_note i bezpieczeństwo zapisu (NFR-07)
@@ -56,6 +59,12 @@ Prompty MCP (w Claude Desktop: ikona „+” → prompty serwera naniby-kb; w Cl
 - Nagłówek przechodzi walidację (`schema.py`: wymagane pola, statusy zgodne z katalogiem, daty, unikalne `id`, `superseded_by`); blok `qmd.metadata` uzupełnia się sam.
 - Gdy push się nie uda (np. brak dostępu gita do GitHuba na Windowsie), gałąź zostaje lokalnie: GitHub Desktop → *Current branch* → gałąź `ai/...` → *Publish branch*.
 - Uwaga: na prywatnym repo w darmowym planie GitHuba nie da się włączyć ochrony gałęzi `main`, więc NFR-07 pilnuje narzędzie, a nie GitHub.
+
+### STATE.md i handoff (BRD v0.4, FR-07)
+
+- [`STATE.md`](../STATE.md) w katalogu głównym ma stałe sekcje: `## Aktualny Cel`, `## W trakcie - Daniel`, `## W trakcie - Wspólnik`, `## Blokery i Decyzje`. Jest osobną kolekcją `stan`, przeszukiwaną domyślnie.
+- Kto jest kim: [`zespol.yml`](../zespol.yml) (dopasowanie po `git user.name`/`user.email`; osoba bez dopasowania dostaje sekcję z pustą listą).
+- `handoff` zmienia wyłącznie sekcję autora i pole `updated`. Zapis to commit samego `STATE.md` prosto na `main` (BRD v0.4 to dopuszcza; to jedyny wyjątek od zasady „AI tylko na gałęziach `ai/*`”). Commit powstaje na świeżym `origin/main` i jest ponawiany, gdy wspólnik wypchnął coś w międzyczasie, co odpowiada `pull --rebase` z tabeli ryzyk. Kopia robocza zostaje nietknięta; lokalny `main` przesuwa się tylko, gdy był aktualny, a `STATE.md` nie ma lokalnych zmian.
 
 ### Kolekcja `kod` (dokumentacja repo kodu)
 
