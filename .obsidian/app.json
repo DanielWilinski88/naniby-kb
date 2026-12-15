@@ -1,0 +1,16 @@
+{
+  "newFileLocation": "folder",
+  "newFileFolderPath": "robocze",
+  "attachmentFolderPath": "robocze/zalaczniki",
+  "alwaysUpdateLinks": true,
+  "newLinkFormat": "shortest",
+  "useMarkdownLinks": false,
+  "propertiesInDocument": "visible",
+  "userIgnoreFilters": [
+    "narzedzia/",
+    "pilot/",
+    "skroty/",
+    ".qmd/",
+    ".github/"
+  ]
+}

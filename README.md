@@ -9,7 +9,9 @@ Wspólna baza wiedzy Naniby: dokumenty w Markdown, z których korzystają ludzie
 | [`kanon/`](kanon/) | dokumenty zatwierdzone przez człowieka | `canonical` |
 | [`robocze/`](robocze/) | szkice, nowe notatki, destylaty z rozmów z AI | `draft`, `unreviewed` |
 | [`archiwum/`](archiwum/) | rzeczy nieaktualne, domyślnie poza wyszukiwaniem | `superseded`, `archive` |
-| [`szablony/`](szablony/) | szablon nowego dokumentu | — |
+| [`szablony/`](szablony/) | szablon nowego dokumentu (`obsidian/` dla Obsidiana) | — |
+| [`narzedzia/`](narzedzia/) | serwer MCP, doctor, indeksowanie (BRD v0.3/v0.4) | — |
+| [`skroty/`](skroty/) | pliki do dwukliku: instalacja, doctor, indeks | — |
 | [`pilot/`](pilot/) | skrypty i wyniki pilota wyszukiwarki (qmd + MCP) | — |
 
 Każdy dokument zaczyna się od front matter (nagłówka YAML). Najprościej skopiować [`szablony/dokument.md`](szablony/dokument.md). Status i kategorię wpisz dwa razy: na górze i w bloku `qmd.metadata`, bo wyszukiwarka filtruje tylko po tym bloku.
@@ -38,6 +40,19 @@ Indeks wyszukiwania i modele AI są tylko na Twoim komputerze. Nie trafiają do 
 - Nieaktualny dokument przenieś do `archiwum/` i ustaw `superseded` (plus `superseded_by`) albo `archive`.
 - Nazwy plików: małe litery, myślniki zamiast spacji, bez polskich znaków, np. `onboarding-rodzica.md`.
 
-## Wyszukiwarka i MCP
+## Obsidian (opcjonalnie, wygodniejsza edycja)
 
-Stan na teraz: pilot. Opis, wyniki i polecenia są w [`pilot/README.md`](pilot/README.md). Wymagania biznesowe opisuje BRD v0.2.
+Obsidian (https://obsidian.md, darmowy) to edytor, który pokazuje dokumenty, nagłówki jako formularz i graf powiązań `[[linków]]`. Synchronizacja dalej przez GitHub Desktop.
+
+1. Zainstaluj Obsidiana. *Open folder as vault* i wskaż folder `naniby-kb` sklonowany przez GitHub Desktop. Ustawienia są już w repo (`.obsidian/`).
+2. Nowy dokument: utwórz notatkę (trafi do `robocze/`) i nazwij ją jak plik, np. `onboarding-rodzica`. Potem paleta poleceń (Ctrl/Cmd+P) → *Templates: Insert template* → `notatka`, `decyzja` albo `specyfikacja`. Szablon wypełni id i daty.
+3. Linki do innych dokumentów: `[[cennik]]`. Graf: ikona grafu po lewej.
+4. Zapis do GitHuba jak zwykle: GitHub Desktop → Commit → Push origin.
+
+Stan okna Obsidiana (`workspace*.json`) jest poza Git, żeby Mac i Windows się nie kłóciły.
+
+## Wyszukiwarka i asystenci AI (MCP)
+
+Serwer MCP daje asystentom AI wyszukiwanie w bazie, briefing zmian wspólnika (`whats_new`) i sprawdzanie archiwum (`check_historical_context`). Instalacja, diagnostyka (`doctor`) i opis: [`narzedzia/README.md`](narzedzia/README.md). Na Windowsie wystarczą dwukliki w `skroty/`: najpierw `instaluj.bat`, potem `doctor.bat`.
+
+Wymagania biznesowe: [BRD v0.3](robocze/brd/brd-v0-3.md), [BRD v0.4](robocze/brd/brd-v0-4.md). Pilot wyszukiwarki: [`pilot/README.md`](pilot/README.md).

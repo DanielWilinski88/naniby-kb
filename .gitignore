@@ -2,7 +2,9 @@
 *.sqlite
 *.sqlite-*
 *.gguf
-.qmd/
+# .qmd/: wersjonujemy tylko index.yml (konfiguracja), indeks jest lokalny
+.qmd/*
+!.qmd/index.yml
 .cache/
 node_modules/
 pilot/kb/
@@ -10,3 +12,14 @@ pilot/eval/res.json
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Narzędzia (Python)
+narzedzia/.venv/
+__pycache__/
+.pytest_cache/
+
+# Obsidian: stan okna i cache są lokalne (konflikty Mac/Windows, BRD v0.3 sekcja 7)
+.obsidian/workspace*.json
+.obsidian/cache
+.obsidian/graph.json
+.trash/

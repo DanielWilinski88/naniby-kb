@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "naniby-kb": {
+      "command": "uv",
+      "args": ["run", "--project", "narzedzia", "naniby-kb-mcp"]
+    }
+  }
+}

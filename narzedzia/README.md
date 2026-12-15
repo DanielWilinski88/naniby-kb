@@ -1,0 +1,89 @@
+# Narzędzia bazy wiedzy (serwer MCP, doctor, indeks)
+
+Implementacja BRD [v0.3](../robocze/brd/brd-v0-3.md) i [v0.4](../robocze/brd/brd-v0-4.md). Kod w Pythonie (`src/naniby_kb/`), uruchamiany przez [uv](https://docs.astral.sh/uv/), który sam instaluje Pythona i zależności.
+
+## Stan wdrożenia
+
+| Etap | Co | Stan |
+|------|----|------|
+| 3.1 | `doctor`, `whats_new`, `check_historical_context`, Obsidian | ✅ |
+| 3.2 | `propose_note`, prompty `log_decision`, `check_code_impact` | — |
+| 3.3 | `depends_on` / `needs_review`, kaskada w CI, linter sprzeczności | — |
+| 3.4 | kolekcje zewnętrzne (`feedback/`, `competitors/`) | pominięty do startu produkcji |
+| 4.1 | `STATE.md`, `handoff`, `get_current_focus` | — |
+| 4.2 | `code_refs`, `prepare_dev_context`, wykrywanie dryfu | — |
+| 4.3 | persony audytorskie, `metrics/` z walidacją PII | — |
+
+## Architektura
+
+```
+klient AI (Claude Desktop / Claude Code / Cursor)
+   │ MCP (stdio)
+   ▼
+naniby-kb-mcp  (src/naniby_kb/server.py, mcp 2.x MCPServer = dawny FastMCP)
+   ├── search / check_historical_context ──► qmd mcp (ciepły proces, rerank=false)
+   │                                           └── .qmd/index.sqlite (lokalny, poza Git)
+   ├── whats_new ─────────────────────────► git log origin/main (po krótkim fetch)
+   └── w tle co 60 s: indeks nieaktualny? → qmd update + qmd embed
+```
+
+- **Wyszukiwanie** deleguje do qmd: zapytanie typowane `lex` (BM25) + `vec` (wektory Qwen3-Embedding-0.6B), zawsze bez rerankera (na CPU ok. 60 s na pytanie i bez zysku w pilocie).
+- **Konfiguracja qmd** jest wersjonowana w [`.qmd/index.yml`](../.qmd/index.yml): kolekcje `kanon`, `robocze`, `archiwum` (archiwum poza domyślnym wyszukiwaniem) i model embeddingów. Indeks i modele są lokalne.
+- **Świeżość indeksu:** znacznik `.qmd/naniby-indexed.json` zapisuje commit i odcisk plików, z których zbudowano indeks. Serwer co minutę sprawdza, czy coś się zmieniło (np. po *Pull origin*), i sam doindeksowuje. Dzięki temu dokument z zmergowanego PR pojawia się w wyszukiwaniu obu założycieli bez ręcznej akcji.
+- **Filtr statusu** w qmd działa tylko na bloku `qmd.metadata` w nagłówku; status i kategorię wpisujemy więc dwa razy (szablony robią to same).
+
+## Narzędzia MCP
+
+| Narzędzie | Do czego |
+|-----------|----------|
+| `search(query, keywords?, collections?, limit?)` | wyszukiwanie w `kanon` + `robocze` (archiwum tylko na żądanie); wynik ma status, tytuł, datę `updated` z nagłówka |
+| `get_document(path)` | pełna treść pliku `.md` z repo |
+| `whats_new(since_date? \| last_days?, include_mine?)` | commity drugiego założyciela (domyślnie 7 dni) z `origin/main` po `git fetch`, z listą dokumentów, ich statusem i podpowiedzią, czy trzeba zrobić *Pull* |
+| `check_historical_context(idea, keywords?, limit?)` | tylko `archiwum/` i dokumenty `superseded`/`archive`; zwraca powód z pola `reason` albo `superseded_by` |
+
+## Instalacja
+
+Raz na komputer: [Node.js 22 LTS](https://nodejs.org), [uv](https://docs.astral.sh/uv/getting-started/installation/), na Windowsie też [Git for Windows](https://git-scm.com/download/win) (GitHub Desktop nie udostępnia gita innym programom). Potem dwuklik:
+
+| | Windows | macOS |
+|---|---|---|
+| instalacja (qmd, wpis w Claude Desktop, pierwszy indeks) | `skroty\instaluj.bat` | `skroty/instaluj.command` |
+| diagnostyka | `skroty\doctor.bat` | `skroty/doctor.command` |
+| ręczne odświeżenie indeksu | `skroty\indeks.bat` | `skroty/indeks.command` |
+
+Na macOS pierwszy raz: prawy klik na pliku → *Otwórz* (Gatekeeper). Pierwsze indeksowanie na CPU trwa długo (ok. 32 fragmenty/min w pilocie); przerwane wznawia się przy kolejnym uruchomieniu.
+
+Claude Code w tym repo używa [`.mcp.json`](../.mcp.json) (serwer startuje z katalogu repo). Claude Desktop konfiguruje `instaluj` (wpis `naniby-kb` z pełną ścieżką do `uv` i `DOCS_REPO_PATH`; poprzedni plik zostaje jako `.json.bak`).
+
+Ręcznie (terminal):
+
+```bash
+npm install -g @tobilu/qmd@2.9.0
+uv run --project narzedzia naniby-kb-reindex     # indeks (pierwszy raz długo)
+uv run --project narzedzia naniby-kb-doctor      # raport [OK]/[WARN]/[ERR]
+uv run --project narzedzia naniby-kb-mcp         # serwer MCP (stdio), zwykle startuje go klient
+```
+
+## doctor
+
+Sprawdza: Pythona i uv, gita, gałąź i zgodność z `origin/main` (po `fetch`), Node.js i wersję qmd, czy indeks odpowiada bieżącemu commitowi, modele GGUF i wektory (przez `qmd doctor`), start serwera MCP (initialize + lista narzędzi), czy serwer działa jako proces, wpis w Claude Desktop. Każdy problem ma podpowiedź „co zrobić”. Kod wyjścia 1 przy `[ERR]`. Działa bez zależności (sama biblioteka standardowa), więc pokaże też, że zależności się nie zainstalowały.
+
+## Testy
+
+```bash
+cd narzedzia
+uv run --group dev pytest -q
+# z wyszukiwaniem wektorowym (lokalny plik modelu):
+NANIBY_KB_TEST_EMBED_MODEL=/ścieżka/Qwen3-Embedding-0.6B-Q8_0.gguf uv run --group dev pytest -q
+```
+
+Testy budują tymczasowe repo z historią dwóch autorów i zdalnym `origin`; testy wyszukiwania uruchamiają prawdziwy qmd z modelem.
+
+## Zmienne środowiskowe
+
+| Zmienna | Domyślnie | Znaczenie |
+|---------|-----------|-----------|
+| `DOCS_REPO_PATH` | katalog nad `narzedzia/` | repo wiedzy |
+| `CODE_REPO_PATH` | brak | lokalny klon repo kodu (yoomi), od etapu 3.2/4.2 |
+| `NANIBY_KB_AUTO_REINDEX` | `1` | `0` wyłącza odświeżanie indeksu w tle |
+| `QMD_FORCE_CPU` | brak | `1` pomija wykrywanie GPU w qmd |

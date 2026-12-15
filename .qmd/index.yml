@@ -1,0 +1,25 @@
+# Konfiguracja wyszukiwarki qmd dla tego repo (wersjonowana, wspólna dla obu laptopów).
+# Indeks (index.sqlite) i modele są lokalne i nie trafiają do Git.
+# Zmiana modelu embeddingów wymaga przeindeksowania: naniby-kb-reindex (qmd embed -f).
+global_context: "Baza wiedzy Naniby.app: kanon (zatwierdzone), robocze (szkice), archiwum (historia)."
+# Wszystkie trzy role wpisane jawnie: qmd przy pierwszym uruchomieniu dopisuje brakujące,
+# co zmieniałoby ten plik w Git. Reranker i generator są wyłączone w użyciu (rerank=false,
+# zapytania typowane lex/vec), ale qmd wymaga wpisów.
+models:
+  embed: "hf:Qwen/Qwen3-Embedding-0.6B-GGUF/Qwen3-Embedding-0.6B-Q8_0.gguf"
+  rerank: "hf:ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF/qwen3-reranker-0.6b-q8_0.gguf"
+  generate: "hf:tobil/qmd-query-expansion-1.7B-gguf/qmd-query-expansion-1.7B-q4_k_m.gguf"
+collections:
+  kanon:
+    path: ./kanon
+    context:
+      "/": "Dokumenty zatwierdzone przez człowieka (status canonical). Źródło prawdy."
+  robocze:
+    path: ./robocze
+    context:
+      "/": "Szkice i notatki niezatwierdzone (draft, unreviewed)."
+  archiwum:
+    path: ./archiwum
+    includeByDefault: false
+    context:
+      "/": "Dokumenty nieaktualne (superseded, archive). Tylko na wyraźne żądanie."
