@@ -5,6 +5,7 @@
 # .qmd/: wersjonujemy tylko index.yml (konfiguracja), indeks jest lokalny
 .qmd/*
 !.qmd/index.yml
+!.qmd/kod.yml
 .cache/
 node_modules/
 pilot/kb/

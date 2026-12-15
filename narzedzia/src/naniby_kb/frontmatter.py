@@ -95,3 +95,25 @@ def summary(doc: Document) -> dict[str, Any]:
         if m.get(key) not in (None, "", []):
             out[key] = m[key]
     return out
+
+
+def set_field(text: str, key: str, value: str) -> str:
+    """Ustawia pole najwyższego poziomu w nagłówku tekstowo (bez przepisywania całego YAML).
+
+    value to gotowy literał YAML, np. "true". Zachowuje komentarze i kolejność pól.
+    """
+    import re
+
+    raw, body = split(text)
+    if raw is None:
+        raise FrontMatterError("brak nagłówka YAML")
+    lines = raw.splitlines()
+    pat = re.compile(rf"^{re.escape(key)}\s*:")
+    for i, ln in enumerate(lines):
+        if pat.match(ln):
+            lines[i] = f"{key}: {value}"
+            break
+    else:
+        at = next((i for i, ln in enumerate(lines) if re.match(r"^qmd\s*:", ln)), len(lines))
+        lines.insert(at, f"{key}: {value}")
+    return "---\n" + "\n".join(lines) + "\n---\n" + body

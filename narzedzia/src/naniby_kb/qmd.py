@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import re
 import shutil
+from pathlib import Path
 import sys
 from contextlib import AsyncExitStack
 
@@ -55,22 +56,35 @@ class QmdBackend:
     otwierany i zamykany w tym samym zadaniu); narzędzia tylko z niej korzystają.
     """
 
-    def __init__(self, paths: Paths, task_group: anyio.abc.TaskGroup) -> None:
+    def __init__(
+        self,
+        paths: Paths,
+        task_group: anyio.abc.TaskGroup,
+        *,
+        index: str | None = None,
+        base: Path | None = None,
+        dirs: dict[str, str] | None = None,
+        label: str | None = None,
+    ) -> None:
         self.paths = paths
+        self.index = index  # None = wersjonowany indeks repo wiedzy (.qmd/), inaczej nazwany indeks qmd
+        self.base = base or paths.docs
+        self.label = label
         self._tg = task_group
         self._lock = anyio.Lock()
         self._session: ClientSession | None = None
         self._ready: anyio.Event | None = None
         self._stop = anyio.Event()
         self._error: BaseException | None = None
-        self.dirs = collection_dirs(paths)
+        self.dirs = dirs if dirs is not None else collection_dirs(paths)
 
     async def _runner(self, ready: anyio.Event) -> None:
         try:
             exe = shutil.which("qmd")
             if exe is None:
                 raise SearchUnavailable("nie znaleziono programu qmd (npm i -g @tobilu/qmd)")
-            params = StdioServerParameters(command=exe, args=["mcp"], cwd=str(self.paths.docs), env=qmd_env(self.paths.docs))
+            args = ["--index", self.index, "mcp"] if self.index else ["mcp"]
+            params = StdioServerParameters(command=exe, args=args, cwd=str(self.base), env=qmd_env(self.base))
             async with AsyncExitStack() as stack:
                 streams = await stack.enter_async_context(stdio_client(params, errlog=sys.stderr))
                 session = await stack.enter_async_context(ClientSession(*streams))
@@ -130,7 +144,9 @@ class QmdBackend:
     def _annotate(self, r: dict[str, Any]) -> dict[str, Any]:
         rel = self.to_repo_path(str(r.get("file", "")))
         item: dict[str, Any] = {"path": rel, "score": round(float(r.get("score") or 0), 3)}
-        full = self.paths.docs / rel
+        if self.label:
+            item["repo"] = self.label
+        full = self.base / rel
         snippet = _clean_snippet(str(r.get("snippet") or ""))
         if full.is_file():
             # Status, tytuł, needs_review itd. czytamy z pliku, nie z qmd.metadata,

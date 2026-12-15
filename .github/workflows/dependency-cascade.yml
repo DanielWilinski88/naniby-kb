@@ -1,0 +1,56 @@
+# FR-05.4: efekt domina. Zmieniony/zastąpiony dokument → needs_review: true w dokumentach z jego id w depends_on.
+# PR: commit z flagami na gałąź PR + komentarz. Push na main (np. commit z GitHub Desktop): commit z flagami na main.
+# Commity z GITHUB_TOKEN nie uruchamiają kolejnych workflowów, więc nie ma pętli.
+name: dependency-cascade
+on:
+  pull_request:
+    paths: ["kanon/**", "robocze/**", "archiwum/**"]
+  push:
+    branches: [main]
+    paths: ["kanon/**", "robocze/**", "archiwum/**"]
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: kaskada-${{ github.head_ref || github.ref }}
+jobs:
+  kaskada:
+    # PR z forka nie dostaje prawa zapisu; repo jest prywatne, więc to tylko zabezpieczenie.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+      - name: Ustal punkt odniesienia
+        id: base
+        env:
+          BEFORE: ${{ github.event.before }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "ref=$(git merge-base origin/$BASE_REF HEAD)" >> "$GITHUB_OUTPUT"
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            echo "ref=$BEFORE" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Kaskada needs_review
+        if: steps.base.outputs.ref != ''
+        run: uv run --project narzedzia naniby-kb-cascade --base "${{ steps.base.outputs.ref }}" --apply --markdown "$RUNNER_TEMP/kaskada.md"
+      - name: Commit flag
+        if: steps.base.outputs.ref != ''
+        run: |
+          if [ -n "$(git status --porcelain -- kanon robocze archiwum)" ]; then
+            git config user.name "naniby-kb bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "needs_review: kaskada zależności (depends_on)"
+            git push origin "HEAD:${{ github.head_ref || github.ref_name }}"
+          fi
+      - name: Komentarz w PR
+        if: github.event_name == 'pull_request' && steps.base.outputs.ref != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: bash narzedzia/ci/pr-comment.sh "$PR" "naniby-kb:kaskada" "$RUNNER_TEMP/kaskada.md"

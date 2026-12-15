@@ -9,6 +9,9 @@ summary: ""
 status: draft
 superseded_by: ""
 reason: ""
+depends_on: []
+needs_review: false
+sensitive: false
 qmd:
   metadata:
     status: draft
